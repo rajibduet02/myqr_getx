@@ -2,6 +2,7 @@ enum EmvcoValidationStatus {
   valid,
   invalidCrc,
   invalidSignature,
+  incompletePayment,
 }
 
 class EmvcoQrValidationFailureReason {
@@ -16,6 +17,7 @@ class EmvcoQrValidationFailureReason {
   static const publicKeyNotFound = 'PUBLIC_KEY_NOT_FOUND';
   static const invalidSignature = 'INVALID_SIGNATURE';
   static const missingSignedPayloadData = 'MISSING_SIGNED_PAYLOAD_DATA';
+  static const incompletePayment = 'INCOMPLETE_PAYMENT_FIELDS';
 }
 
 class EmvcoQrValidationResult {
@@ -25,6 +27,7 @@ class EmvcoQrValidationResult {
     required this.crcValid,
     required this.signaturePresent,
     this.signatureValid,
+    this.paymentFieldsValid = false,
     this.failureReason,
   });
 
@@ -33,19 +36,26 @@ class EmvcoQrValidationResult {
   final bool crcValid;
   final bool signaturePresent;
   final bool? signatureValid;
+  final bool paymentFieldsValid;
   final String? failureReason;
 
+  /// CRC, signature, and payment-field checks stay distinct.
+  ///
+  /// [EmvcoValidationStatus.valid] is only a complete payment payload.
   EmvcoValidationStatus? get displayStatus {
     if (!isEmvco) {
       return null;
     }
-    if (isValid) {
-      return EmvcoValidationStatus.valid;
-    }
     if (!crcValid) {
       return EmvcoValidationStatus.invalidCrc;
     }
-    return EmvcoValidationStatus.invalidSignature;
+    if (signaturePresent && signatureValid != true) {
+      return EmvcoValidationStatus.invalidSignature;
+    }
+    if (!paymentFieldsValid) {
+      return EmvcoValidationStatus.incompletePayment;
+    }
+    return EmvcoValidationStatus.valid;
   }
 
   factory EmvcoQrValidationResult.notEmvco() {
@@ -83,6 +93,21 @@ class EmvcoQrValidationResult {
       crcValid: true,
       signaturePresent: signaturePresent,
       signatureValid: signatureValid,
+      paymentFieldsValid: true,
+    );
+  }
+
+  factory EmvcoQrValidationResult.incompletePayment({
+    required bool signaturePresent,
+    bool? signatureValid,
+  }) {
+    return EmvcoQrValidationResult(
+      isEmvco: true,
+      isValid: false,
+      crcValid: true,
+      signaturePresent: signaturePresent,
+      signatureValid: signatureValid,
+      failureReason: EmvcoQrValidationFailureReason.incompletePayment,
     );
   }
 }

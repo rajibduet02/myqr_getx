@@ -84,12 +84,16 @@ class ScanView extends GetView<ScanController> {
                             decoration: GlassTheme.searchDecoration(
                               labelText: 'Search Fields',
                               prefixIcon: const Icon(Icons.search, color: AppColors.primary),
-                              suffixIcon: IconButton(
-                                icon: controller.searchController.text.isNotEmpty
-                                    ? const Icon(Icons.clear, color: AppColors.primary)
-                                    : const Icon(Icons.circle, color: Colors.transparent, size: 0),
-                                onPressed: controller.clearSearch,
-                              ),
+                              suffixIcon: controller.searchController.text.isNotEmpty
+                                  ? IconButton(
+                                      tooltip: 'Clear search',
+                                      icon: const Icon(
+                                        Icons.clear,
+                                        color: AppColors.primary,
+                                      ),
+                                      onPressed: controller.clearSearch,
+                                    )
+                                  : const SizedBox(width: 48, height: 48),
                             ),
                             onChanged: controller.searchList,
                           ),
@@ -116,13 +120,14 @@ class ScanView extends GetView<ScanController> {
               );
             },
           ),
-          AdBannerWidget(slot: controller.adService.scanTab),
+          const AdBannerWidget(placement: AdPlacement.scanTab),
           Obx(() => _buildResults(context)),
         ],
       ),
       floatingActionButton: Obx(
         () => controller.showFloatingAction.value
             ? GlassFab(
+                tooltip: 'Back to main data',
                 onPressed: controller.backToMainData,
                 child: const Icon(Icons.arrow_back, color: Colors.white),
               )
@@ -226,30 +231,6 @@ class ScanView extends GetView<ScanController> {
                         labelText: 'QR Content',
                       ),
                     ),
-                  ),
-                  Obx(
-                    () => controller.contentType.value == 'WIFI'
-                        ? Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: SizedBox(
-                              width: 150,
-                              child: ElevatedButton(
-                                style: AppStyles.primaryButtonStyle,
-                                onPressed: controller.connectToWifi,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    const Icon(Icons.wifi, color: Colors.white),
-                                    Padding(
-                                      padding: const EdgeInsets.all(10),
-                                      child: Text('CONNECT', style: AppStyles.buttonText),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          )
-                        : const SizedBox.shrink(),
                   ),
                 ],
               ),

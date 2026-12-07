@@ -82,7 +82,7 @@ class GenerateView extends GetView<GenerateController> {
               ),
             ),
           ),
-          AdBannerWidget(slot: controller.adService.generateTab),
+          const AdBannerWidget(placement: AdPlacement.generateTab),
         ],
       ),
     );

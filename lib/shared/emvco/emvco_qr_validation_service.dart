@@ -7,6 +7,7 @@ import '../../features/client_qr/services/client_qr_signature_service.dart';
 import '../../features/emvco_generator/services/emvco_private_key_storage_service.dart';
 import '../../features/emvco_generator/utils/ed25519_spki_pem.dart';
 import 'emvco_crc.dart';
+import 'emvco_payment_fields.dart';
 import 'emvco_qr_validation_result.dart';
 import 'emvco_tlv_parser.dart';
 
@@ -58,9 +59,9 @@ class EmvcoQrValidationService {
     final hasTag81 = _hasNonEmptyTag(rootTags, '81');
 
     if (!hasTag80 && !hasTag81) {
-      return EmvcoQrValidationResult.valid(
+      return _resultAfterPaymentCheck(
+        rootTags: rootTags,
         signaturePresent: false,
-        signatureValid: null,
       );
     }
 
@@ -259,9 +260,27 @@ class EmvcoQrValidationService {
       );
     }
 
-    return EmvcoQrValidationResult.valid(
+    return _resultAfterPaymentCheck(
+      rootTags: rootTags,
       signaturePresent: true,
       signatureValid: true,
+    );
+  }
+
+  EmvcoQrValidationResult _resultAfterPaymentCheck({
+    required Map<String, String> rootTags,
+    required bool signaturePresent,
+    bool? signatureValid,
+  }) {
+    if (!EmvcoPaymentFields.areComplete(rootTags)) {
+      return EmvcoQrValidationResult.incompletePayment(
+        signaturePresent: signaturePresent,
+        signatureValid: signatureValid,
+      );
+    }
+    return EmvcoQrValidationResult.valid(
+      signaturePresent: signaturePresent,
+      signatureValid: signatureValid,
     );
   }
 

@@ -49,16 +49,22 @@ void main() {
   });
 
   group('EmvcoQrValidationService', () {
-    test('valid CRC without signature tags is valid', () async {
+    test('valid CRC without payment fields is not a complete payment QR', () async {
       final service = EmvcoQrValidationService();
       final qr = _buildQr(rootTags: {'01': '11'});
 
       final result = await service.validate(qr);
 
       expect(result.isEmvco, isTrue);
-      expect(result.isValid, isTrue);
+      expect(result.isValid, isFalse);
       expect(result.crcValid, isTrue);
+      expect(result.paymentFieldsValid, isFalse);
       expect(result.signaturePresent, isFalse);
+      expect(
+        result.failureReason,
+        EmvcoQrValidationFailureReason.incompletePayment,
+      );
+      expect(result.displayStatus, EmvcoValidationStatus.incompletePayment);
     });
 
     test('invalid CRC is invalid', () async {
@@ -92,13 +98,45 @@ void main() {
       expect(result.displayStatus, EmvcoValidationStatus.invalidCrc);
     });
 
-    test('valid CRC without signature tags shows valid status', () async {
+    test('complete payment fields with a valid CRC are a valid payment QR', () async {
       final service = EmvcoQrValidationService();
-      final qr = _buildQr(rootTags: {'01': '11'});
+      final account = _buildNestedTlv({'00': 'A0000006150001'});
+      final qr = _buildQr(rootTags: {
+        '01': '11',
+        '26': account,
+        '52': '5411',
+        '53': '840',
+        '58': 'US',
+        '59': 'ATTO SHOP',
+        '60': 'DHAKA',
+      });
 
       final result = await service.validate(qr);
 
+      expect(result.crcValid, isTrue);
+      expect(result.paymentFieldsValid, isTrue);
+      expect(result.signaturePresent, isFalse);
+      expect(result.isValid, isTrue);
       expect(result.displayStatus, EmvcoValidationStatus.valid);
+    });
+
+    test('invalid CRC stays invalid even when payment fields are present', () async {
+      final service = EmvcoQrValidationService();
+      final account = _buildNestedTlv({'00': 'A0000006150001'});
+      final qr = _buildQr(rootTags: {
+        '26': account,
+        '52': '5411',
+        '53': '840',
+        '58': 'US',
+        '59': 'ATTO SHOP',
+        '60': 'DHAKA',
+      });
+      final invalidQr = '${qr.substring(0, qr.length - 4)}FFFF';
+
+      final result = await service.validate(invalidQr);
+
+      expect(result.displayStatus, EmvcoValidationStatus.invalidCrc);
+      expect(result.paymentFieldsValid, isFalse);
     });
 
     test('only tag 80 present is invalid', () async {

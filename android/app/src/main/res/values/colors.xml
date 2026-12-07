@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Explicit color. Do not use ?android:colorBackground — on dark-mode
+         and Android 12+ devices that attribute resolves to black. -->
+    <color name="splash_background">#FFFFFF</color>
+</resources>

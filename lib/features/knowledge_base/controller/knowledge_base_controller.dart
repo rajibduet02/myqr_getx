@@ -3,10 +3,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_styles.dart';
 import '../../../shared/models/emv_spec.dart';
 import '../../../shared/repositories/emvco_repository.dart';
-import '../../../shared/widgets/card_component.dart';
 
 class KnowledgeBaseController extends GetxController {
   final EmvcoRepository _repository = EmvcoRepository();

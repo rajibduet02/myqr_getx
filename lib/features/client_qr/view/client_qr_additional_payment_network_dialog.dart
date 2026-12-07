@@ -130,11 +130,18 @@ void showClientQrAdditionalPaymentNetworkDialog({
             Positioned(
               right: -28,
               top: -28,
-              child: InkResponse(
-                onTap: Get.back,
-                child: CircleAvatar(
-                  backgroundColor: AppColors.primary.withValues(alpha: 0.9),
-                  child: const Icon(Icons.close, color: Colors.white),
+              child: Tooltip(
+                message: 'Close',
+                child: InkResponse(
+                  onTap: Get.back,
+                  child: CircleAvatar(
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.9),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      semanticLabel: 'Close',
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -158,10 +165,12 @@ void showClientQrAdditionalPaymentNetworkDialog({
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       IconButton(
+                        tooltip: 'Clear fields',
                         icon: const Icon(Icons.remove_circle, color: AppColors.charcoalLight),
                         onPressed: onClear,
                       ),
                       IconButton(
+                        tooltip: 'Add fields',
                         icon: const Icon(Icons.add_circle, color: AppColors.primary),
                         onPressed: onApply,
                       ),

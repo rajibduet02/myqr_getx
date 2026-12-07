@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:qr_code_tools/qr_code_tools.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/services/ad_service.dart';
@@ -15,7 +13,6 @@ import '../../../shared/repositories/emvco_repository.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/glass_app_bar.dart';
 import '../../../shared/widgets/glass_scaffold.dart';
-import '../../../core/theme/app_styles.dart';
 
 class ScanController extends GetxController {
   final EmvcoRepository _repository = EmvcoRepository();
@@ -137,6 +134,15 @@ class ScanController extends GetxController {
     searchController.text = '';
   }
 
+  void extractMerchantAccountTemplate(String merchantAccount) {
+    showFloatingAction.value = true;
+    tempFieldDetails.clear();
+    fieldDetails.assignAll(
+      _repository.extractEmvcoInformation(merchantAccount, '26-51'),
+    );
+    searchController.text = '';
+  }
+
   void extractUnreservedTemplate(String unreserved) {
     showFloatingAction.value = true;
     tempFieldDetails.clear();
@@ -171,21 +177,54 @@ class ScanController extends GetxController {
     }
   }
 
-  Future<void> connectToWifi() async {
-    Fluttertoast.showToast(
-      msg: 'WiFi connect requires platform-specific configuration.',
+  static const _launchableSchemes = {
+    'http',
+    'https',
+    'sms',
+    'smsto',
+    'tel',
+    'mailto',
+    'geo',
+  };
+
+  Future<void> launchContent() async {
+    final raw = qrTextController.text.trim();
+    if (raw.toUpperCase().startsWith('WIFI:')) {
+      await _showLaunchMessage(
+        'Wi-Fi QR content is shown in the app and is not opened automatically.',
+      );
+      return;
+    }
+
+    final uri = Uri.tryParse(raw);
+    final scheme = uri?.scheme.toLowerCase() ?? '';
+    if (uri == null || !_launchableSchemes.contains(scheme)) {
+      await _showLaunchMessage('This QR content cannot be opened.');
+      return;
+    }
+
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!launched) {
+        await _showLaunchMessage('No app is available to open this QR.');
+      }
+    } catch (_) {
+      await _showLaunchMessage('Could not open this QR.');
+    }
+  }
+
+  Future<void> _showLaunchMessage(String message) {
+    return Fluttertoast.showToast(
+      msg: message,
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.CENTER,
       backgroundColor: AppColors.primary,
       textColor: Colors.white,
+      fontSize: 16.0,
     );
-  }
-
-  Future<void> launchContent() async {
-    final uri = Uri.tryParse(qrTextController.text);
-    if (uri != null && await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
   }
 
   Future<void> scanFromCamera() async {
@@ -246,7 +285,20 @@ class ScanController extends GetxController {
         return;
       }
 
-      final data = await QrCodeToolsPlugin.decodeFrom(file.path);
+      final scanner = MobileScannerController(autoStart: false);
+      String? data;
+      try {
+        final capture = await scanner.analyzeImage(file.path);
+        for (final barcode in capture?.barcodes ?? const <Barcode>[]) {
+          final raw = barcode.rawValue;
+          if (raw != null && raw.isNotEmpty) {
+            data = raw;
+            break;
+          }
+        }
+      } finally {
+        await scanner.dispose();
+      }
       if (data == null || data.isEmpty) {
         qrTextController.text = '';
         return;
@@ -254,7 +306,12 @@ class ScanController extends GetxController {
 
       showFloatingAction.value = false;
       await _processScanResult(data);
-    } on FormatException {
+    } on MobileScannerBarcodeException {
+      isValidEmvco.value = false;
+      showNormalQr.value = true;
+      showEmvcoValidationStatus.value = false;
+      emvcoValidationStatus.value = null;
+    } on UnsupportedError {
       isValidEmvco.value = false;
       showNormalQr.value = true;
       showEmvcoValidationStatus.value = false;
@@ -278,7 +335,7 @@ class ScanController extends GetxController {
     } else if (field.tag == '64') {
       extractLanguageTemplate(field.value);
     } else if (tag != null && tag >= 26 && tag <= 51) {
-      extractUnreservedTemplate(field.value);
+      extractMerchantAccountTemplate(field.value);
     } else if (tag != null && tag >= 80 && tag <= 99) {
       extractUnreservedTemplate(field.value);
     }

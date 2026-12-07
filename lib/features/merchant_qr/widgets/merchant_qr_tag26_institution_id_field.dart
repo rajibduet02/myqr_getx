@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../institution_management/controller/institution_controller.dart';
 import '../models/merchant_qr_tag26_institution_ids.dart';
 import 'merchant_qr_tag26_sheet_theme.dart';
+
+InstitutionController? _institutionController() {
+  return Get.isRegistered<InstitutionController>()
+      ? Get.find<InstitutionController>()
+      : null;
+}
 
 class MerchantQrTag26InstitutionIdField extends StatelessWidget {
   const MerchantQrTag26InstitutionIdField({
@@ -17,8 +25,26 @@ class MerchantQrTag26InstitutionIdField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final selected = MerchantQrTag26InstitutionIds.findByCode(selectedCode);
+    final controller = _institutionController();
+    if (controller == null) {
+      return _buildField(
+        context,
+        MerchantQrTag26InstitutionIds.findByCode(selectedCode),
+      );
+    }
+    return Obx(
+      () => _buildField(
+        context,
+        controller.findLoadedByCode(selectedCode) ??
+            MerchantQrTag26InstitutionIds.findByCode(selectedCode),
+      ),
+    );
+  }
 
+  Widget _buildField(
+    BuildContext context,
+    MerchantQrTag26InstitutionId? selected,
+  ) {
     return MerchantQrTag26FieldGroup(
       tag: '02',
       label: 'Acquirer Institution ID',
@@ -67,6 +93,13 @@ class _MerchantQrTag26InstitutionIdPickerSheet extends StatefulWidget {
 class _MerchantQrTag26InstitutionIdPickerSheetState
     extends State<_MerchantQrTag26InstitutionIdPickerSheet> {
   final _searchController = TextEditingController();
+  final _controller = _institutionController();
+
+  @override
+  void initState() {
+    super.initState();
+    _controller?.refreshInstitutions();
+  }
 
   @override
   void dispose() {
@@ -74,16 +107,31 @@ class _MerchantQrTag26InstitutionIdPickerSheetState
     super.dispose();
   }
 
+  List<MerchantQrTag26InstitutionId> get _sourceItems {
+    final loaded = _controller?.institutions;
+    if (loaded == null || loaded.isEmpty) {
+      return MerchantQrTag26InstitutionIds.all;
+    }
+    return loaded;
+  }
+
   List<MerchantQrTag26InstitutionId> get _filteredItems {
     final query = _searchController.text;
-    return MerchantQrTag26InstitutionIds.all
-        .where((item) => item.matchesQuery(query))
-        .toList();
+    return _sourceItems.where((item) => item.matchesQuery(query)).toList();
   }
 
   @override
   Widget build(BuildContext context) {
+    final controller = _controller;
+    if (controller == null) {
+      return _buildSheet(context, null);
+    }
+    return Obx(() => _buildSheet(context, controller.loadError.value));
+  }
+
+  Widget _buildSheet(BuildContext context, String? loadError) {
     final maxHeight = MediaQuery.of(context).size.height * 0.62;
+    final filteredItems = _filteredItems;
 
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
@@ -132,15 +180,31 @@ class _MerchantQrTag26InstitutionIdPickerSheetState
                     ),
                   ),
                 ),
+                if (loadError != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      MerchantQrTag26SheetTheme.horizontalPadding,
+                      8,
+                      MerchantQrTag26SheetTheme.horizontalPadding,
+                      0,
+                    ),
+                    child: Text(
+                      loadError,
+                      style: AppStyles.formTextStyle.copyWith(
+                        fontSize: 12,
+                        color: AppColors.primaryDark,
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 const Divider(height: 1, color: MerchantQrTag26SheetTheme.divider),
                 Flexible(
                   child: ListView.separated(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    itemCount: _filteredItems.length,
+                    itemCount: filteredItems.length,
                     separatorBuilder: (context, _) => const SizedBox(height: 2),
                     itemBuilder: (context, index) {
-                      final item = _filteredItems[index];
+                      final item = filteredItems[index];
                       final isSelected = item.code == widget.selectedCode;
                       return _MerchantInstitutionPickerRow(
                         code: item.code,

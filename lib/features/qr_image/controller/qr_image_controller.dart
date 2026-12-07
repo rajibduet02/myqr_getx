@@ -10,6 +10,23 @@ import 'package:share_plus/share_plus.dart';
 import '../../../core/services/ad_service.dart';
 import '../../../core/theme/app_colors.dart';
 
+/// Cache folder for a QR PNG that exists only while the share sheet is open.
+Directory qrShareCacheDirectory(Directory temporaryRoot) {
+  return Directory(
+    '${temporaryRoot.path}${Platform.pathSeparator}qr_share',
+  );
+}
+
+Future<void> deleteQrShareFile(String? path) async {
+  if (path == null || path.isEmpty) {
+    return;
+  }
+  final file = File(path);
+  if (await file.exists()) {
+    await file.delete();
+  }
+}
+
 class QrImageController extends GetxController {
   final AdService adService = Get.find<AdService>();
   final screenshotController = ScreenshotController();
@@ -23,29 +40,34 @@ class QrImageController extends GetxController {
   }
 
   Future<void> shareScreenshot() async {
+    String? savedPath;
     try {
-      final directory = Platform.isAndroid
-          ? await getExternalStorageDirectory()
-          : await getApplicationDocumentsDirectory();
-      if (directory == null) {
-        _showShareError();
-        return;
+      final root = await getTemporaryDirectory();
+      final folder = qrShareCacheDirectory(root);
+      if (await folder.exists()) {
+        await for (final entity in folder.list()) {
+          if (entity is File) {
+            try {
+              await entity.delete();
+            } catch (_) {}
+          }
+        }
       }
-
-      final localPath = '${directory.path}/qr_images';
-      final value = await screenshotController.captureAndSave(
-        localPath,
+      savedPath = await screenshotController.captureAndSave(
+        folder.path,
         delay: const Duration(milliseconds: 200),
         pixelRatio: 2,
       );
-      if (value == null) {
+      if (savedPath == null) {
         _showShareError();
         return;
       }
 
-      await Share.shareXFiles([XFile(value)]);
+      await Share.shareXFiles([XFile(savedPath)]);
     } catch (_) {
       _showShareError();
+    } finally {
+      await deleteQrShareFile(savedPath);
     }
   }
 

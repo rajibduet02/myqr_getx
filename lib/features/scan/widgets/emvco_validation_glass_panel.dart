@@ -21,7 +21,7 @@ class EmvcoValidationGlassPanel extends StatelessWidget {
   static const double contentVerticalPadding = 16;
 
   static double scrollBottomPadding(BuildContext context) {
-    const contentHeight = 28.0;
+    const contentHeight = 48.0;
     final safeBottom = MediaQuery.paddingOf(context).bottom;
     return contentVerticalPadding * 2 +
         contentHeight +
@@ -33,14 +33,24 @@ class EmvcoValidationGlassPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isValid = status == EmvcoValidationStatus.valid;
-    final accentColor =
-        isValid ? const Color(0xFF2E7D32) : const Color(0xFFC62828);
+    final isIncomplete = status == EmvcoValidationStatus.incompletePayment;
+    final accentColor = isValid
+        ? const Color(0xFF2E7D32)
+        : isIncomplete
+            ? AppColors.primary
+            : const Color(0xFFC62828);
     final label = switch (status) {
-      EmvcoValidationStatus.valid => 'Valid QR',
+      EmvcoValidationStatus.valid => 'Valid payment QR',
       EmvcoValidationStatus.invalidCrc => 'Invalid CRC',
-      EmvcoValidationStatus.invalidSignature => 'Invalid Signature',
+      EmvcoValidationStatus.invalidSignature => 'Invalid signature',
+      EmvcoValidationStatus.incompletePayment =>
+        'CRC valid, payment fields incomplete',
     };
-    final icon = isValid ? Icons.check_circle_rounded : Icons.cancel_rounded;
+    final icon = isValid
+        ? Icons.check_circle_rounded
+        : isIncomplete
+            ? Icons.info_rounded
+            : Icons.cancel_rounded;
     final glassFill = Color.alphaBlend(
       accentColor.withValues(alpha: isValid ? 0.14 : 0.12),
       AppColors.white.withValues(alpha: GlassTheme.fillOpacity),
@@ -106,7 +116,7 @@ class EmvcoValidationGlassPanel extends StatelessWidget {
                       Flexible(
                         child: Text(
                           label,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
                           style: AppStyles.mediumText.copyWith(

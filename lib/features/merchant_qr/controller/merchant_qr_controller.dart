@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_constants.dart' as app;
 import '../../../core/theme/app_colors.dart';
+import '../../../shared/emvco/emvco_payment_fields.dart';
 import '../../../core/services/ad_service.dart';
 import '../../../shared/crc/crc.dart';
 import '../../../shared/crc/crc_std_parameters.dart';
@@ -145,6 +147,7 @@ class MerchantQrController extends GetxController {
             ),
           ),
           IconButton(
+            tooltip: 'Remove field',
             icon: const Icon(Icons.delete),
             onPressed: () => _removeMerchantField(indx, o.Id),
           ),
@@ -165,6 +168,7 @@ class MerchantQrController extends GetxController {
           ),
         ),
         IconButton(
+          tooltip: 'Remove field',
           icon: const Icon(Icons.delete),
           onPressed: () => _removeMerchantField(indx, o.Id),
         ),
@@ -207,6 +211,7 @@ class MerchantQrController extends GetxController {
           ),
         ),
         IconButton(
+          tooltip: 'Remove field',
           icon: const Icon(Icons.delete),
           onPressed: () {
             unreserved.removeWhere((e) => e.key == Key(o.Id));
@@ -243,6 +248,49 @@ class MerchantQrController extends GetxController {
       sb.write(b.toRadixString(16).toUpperCase());
     }
     return sb.toString();
+  }
+
+  String? validateMerchantQrBeforeGeneration() {
+    if (app.disableValidation) {
+      return null;
+    }
+    final missing = EmvcoPaymentFields.missing(_rootTagsFromForm());
+    if (missing.isEmpty) {
+      return null;
+    }
+    return 'Required merchant fields are missing or invalid:\n'
+        '${missing.join('\n')}';
+  }
+
+  bool attemptGenerateMerchantQr() {
+    final validationError = validateMerchantQrBeforeGeneration();
+    if (validationError != null) {
+      _showMessageToast(validationError);
+      return false;
+    }
+    return true;
+  }
+
+  Map<String, String> _rootTagsFromForm() {
+    final tags = <String, String>{};
+    for (var i = 0; i <= 99; i++) {
+      final value = liControllers[i].text;
+      if (value.isNotEmpty) {
+        tags[i.toString().padLeft(2, '0')] = value;
+      }
+    }
+    return tags;
+  }
+
+  void _showMessageToast(String message) {
+    Fluttertoast.showToast(
+      msg: message,
+      toastLength: Toast.LENGTH_LONG,
+      gravity: ToastGravity.CENTER,
+      backgroundColor: AppColors.primary,
+      textColor: Colors.white,
+      fontSize: 16.0,
+    );
   }
 
   String buildFinalQr() {

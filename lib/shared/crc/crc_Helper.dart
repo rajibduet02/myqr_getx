@@ -1,6 +1,3 @@
-import 'dart:ffi';
-import 'package:flutter/services.dart';
-
 class crcHelper{
   static BigInt  ReverseBits(BigInt ul, int valueLength)
   {

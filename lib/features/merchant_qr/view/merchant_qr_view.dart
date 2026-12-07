@@ -81,6 +81,9 @@ class MerchantQrView extends GetView<MerchantQrController> {
                   child: ElevatedButton(
                     style: AppStyles.primaryButtonStyle,
                     onPressed: () {
+                      if (!c.attemptGenerateMerchantQr()) {
+                        return;
+                      }
                       final qr = c.buildFinalQr();
                       Get.toNamed(AppRoutes.qrGeneratedImage, arguments: qr);
                     },
@@ -98,7 +101,7 @@ class MerchantQrView extends GetView<MerchantQrController> {
                 ),
               ),
             ),
-            AdBannerWidget(slot: c.adService.overlay),
+            const AdBannerWidget(placement: AdPlacement.merchantQr),
           ],
         ),
       ),
@@ -274,6 +277,8 @@ class MerchantQrView extends GetView<MerchantQrController> {
               hint: const Text('Select merchant field', style: AppStyles.normalText),
               icon: const FaIcon(FontAwesomeIcons.angleDown, color: AppColors.primary),
               menuMaxHeight: 360,
+              searchHint: 'Search merchant field...',
+              searchText: (id) => _specSearchText(c, id),
               items: c.specList.SpecList
                   .getRange(2, 52)
                   .where((e) => !e.Name.contains('AMAR NAM RAJIB'))
@@ -302,6 +307,11 @@ class MerchantQrView extends GetView<MerchantQrController> {
     );
   }
 
+  String _specSearchText(MerchantQrController c, String id) {
+    final spec = c.specList.SpecList.firstWhere((s) => s.Id == id);
+    return '${spec.Id.padLeft(2, '0')}-${spec.Name}';
+  }
+
   Widget _unreservedSelector(MerchantQrController c) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -318,6 +328,8 @@ class MerchantQrView extends GetView<MerchantQrController> {
               hint: const Text('Select unreserved template', style: AppStyles.normalText),
               icon: const FaIcon(FontAwesomeIcons.angleDown, color: AppColors.primary),
               menuMaxHeight: 360,
+              searchHint: 'Search unreserved template...',
+              searchText: (id) => _specSearchText(c, id),
               items: c.specList.SpecList
                   .getRange(80, 99)
                   .where((e) => !e.Name.contains('EMVCO'))

@@ -133,7 +133,7 @@ class ClientQrView extends GetView<ClientQrController> {
                 ],
               ),
             ),
-            AdBannerWidget(slot: c.adService.clientQrTab),
+            const AdBannerWidget(placement: AdPlacement.clientQrTab),
           ],
         ),
       ),
@@ -318,6 +318,8 @@ class ClientQrView extends GetView<ClientQrController> {
               hint: const Text('Select merchant field', style: AppStyles.normalText),
               icon: const FaIcon(FontAwesomeIcons.angleDown, color: AppColors.primary),
               menuMaxHeight: 360,
+              searchHint: 'Search merchant field...',
+              searchText: (id) => _specSearchText(c, id),
               items: c.specList.SpecList
                   .getRange(2, 52)
                   .where((e) => !e.Name.contains('AMAR NAM RAJIB'))
@@ -346,6 +348,11 @@ class ClientQrView extends GetView<ClientQrController> {
     );
   }
 
+  String _specSearchText(ClientQrController c, String id) {
+    final spec = c.specList.SpecList.firstWhere((s) => s.Id == id);
+    return '${spec.Id.padLeft(2, '0')}-${spec.Name}';
+  }
+
   Widget _unreservedSelector(ClientQrController c) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -362,6 +369,8 @@ class ClientQrView extends GetView<ClientQrController> {
               hint: const Text('Select unreserved template', style: AppStyles.normalText),
               icon: const FaIcon(FontAwesomeIcons.angleDown, color: AppColors.primary),
               menuMaxHeight: 360,
+              searchHint: 'Search unreserved template...',
+              searchText: (id) => _specSearchText(c, id),
               items: c.specList.SpecList
                   .getRange(80, 99)
                   .where((e) => !e.Name.contains('EMVCO'))

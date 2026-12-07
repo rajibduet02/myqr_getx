@@ -182,6 +182,7 @@ class ClientQrController extends GetxController {
             ),
           ),
           IconButton(
+            tooltip: 'Remove field',
             icon: const Icon(Icons.delete),
             onPressed: () => _removeClientField(indx, o.Id),
           ),
@@ -202,6 +203,7 @@ class ClientQrController extends GetxController {
           ),
         ),
         IconButton(
+          tooltip: 'Remove field',
           icon: const Icon(Icons.delete),
           onPressed: () => _removeClientField(indx, o.Id),
         ),
@@ -251,6 +253,7 @@ class ClientQrController extends GetxController {
           ),
         ),
         IconButton(
+          tooltip: 'Remove field',
           icon: const Icon(Icons.delete),
           onPressed: () => _removeUnreservedField(indx, o.Id),
         ),

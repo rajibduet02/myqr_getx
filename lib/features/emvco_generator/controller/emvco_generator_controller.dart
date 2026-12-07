@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_constants.dart' as app;
@@ -8,11 +9,19 @@ class EmvcoGeneratorController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    disableValidationObs.value = app.disableValidation;
+    // Production builds always enforce validation.
+    if (kReleaseMode) {
+      app.disableValidation = false;
+      disableValidationObs.value = false;
+    } else {
+      disableValidationObs.value = app.disableValidation;
+    }
   }
 
   void toggleValidation(bool? value) {
-    if (value == null) return;
+    if (kReleaseMode || value == null) {
+      return;
+    }
     disableValidationObs.value = value;
     app.disableValidation = value;
   }

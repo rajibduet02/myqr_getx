@@ -30,12 +30,13 @@ class KnowledgeBaseView extends StatelessWidget {
               decoration: GlassTheme.searchDecoration(
                 labelText: 'Search Fields',
                 prefixIcon: const Icon(Icons.search, color: AppColors.primary),
-                suffixIcon: IconButton(
-                  icon: controller.searchController.text.isNotEmpty
-                      ? const Icon(Icons.clear, color: AppColors.primary)
-                      : const Icon(Icons.circle, color: Colors.transparent, size: 0),
-                  onPressed: controller.clearSearch,
-                ),
+                suffixIcon: controller.searchController.text.isNotEmpty
+                    ? IconButton(
+                        tooltip: 'Clear search',
+                        icon: const Icon(Icons.clear, color: AppColors.primary),
+                        onPressed: controller.clearSearch,
+                      )
+                    : const SizedBox(width: 48, height: 48),
               ),
               onChanged: controller.searchList,
             ),

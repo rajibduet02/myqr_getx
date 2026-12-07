@@ -10,6 +10,7 @@ import '../../scan/controller/scan_controller.dart';
 import '../../scan/view/scan_view.dart';
 import '../../scan/widgets/scan_glass_options_menu.dart';
 import '../controller/home_controller.dart';
+import 'privacy_menu_button.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({super.key});
@@ -51,6 +52,7 @@ class _HomeTabScaffoldState extends State<_HomeTabScaffold>
       appBar: GlassAppBar.build(
         title: const Text('AttoQR', style: AppStyles.appBarText),
         actions: [
+          const PrivacyMenuButton(),
           AnimatedBuilder(
             animation: _tabController,
             builder: (context, _) {

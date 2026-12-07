@@ -1,6 +1,9 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+
+import 'firebase_service.dart';
 
 class NotificationService extends GetxService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
@@ -14,12 +17,18 @@ class NotificationService extends GetxService {
     await _notificationsPlugin.initialize(
       initializationSettings,
       onDidReceiveNotificationResponse: (details) {
-        if (details.payload != null && details.payload!.isNotEmpty) {
-          print('Router Value1234 ${details.payload}');
-        }
+        NotificationNavigation.openByPayload(details.payload);
       },
     );
     return this;
+  }
+
+  /// Android 13+ POST_NOTIFICATIONS request via local notifications plugin.
+  static Future<bool?> requestAndroidNotificationsPermission() async {
+    final android = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+    return android?.requestNotificationsPermission();
   }
 
   static Future<void> createAndDisplayNotification(
@@ -44,13 +53,14 @@ class NotificationService extends GetxService {
         notificationDetails,
         payload: message.data['_id'],
       );
-    } on Exception catch (e) {
-      print(e);
+    } on Exception {
+      // Swallow display failures; never log payload contents.
     }
   }
 }
 
+@pragma('vm:entry-point')
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
-  print(message.data.toString());
-  print(message.notification?.title);
+  await Firebase.initializeApp();
+  // System tray shows notification messages. Do not log payload contents.
 }

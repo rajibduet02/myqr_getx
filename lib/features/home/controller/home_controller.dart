@@ -10,11 +10,8 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _logDeviceToken();
-  }
-
-  Future<void> _logDeviceToken() async {
-    final token = await firebaseService.getDeviceToken();
-    print('Token Value $token');
+    // Request notification permission from a user-facing screen context.
+    // Denied / permanently denied states are handled inside FirebaseService.
+    firebaseService.requestNotificationPermissionIfNeeded();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -6,6 +7,7 @@ import '../../../core/theme/app_styles.dart';
 import '../../../shared/widgets/glass_app_bar.dart';
 import '../../../shared/widgets/glass_scaffold.dart';
 import '../../client_qr/view/client_qr_view.dart';
+import '../../institution_management/view/add_institution_bottom_sheet.dart';
 import '../../merchant_qr/view/merchant_qr_view.dart';
 import '../controller/emvco_generator_controller.dart';
 import 'generate_keys_bottom_sheet.dart';
@@ -30,35 +32,42 @@ class EmvcoGeneratorView extends GetView<EmvcoGeneratorController> {
           ),
           actions: [
             PopupMenuButton<String>(
+              tooltip: 'More options',
               onSelected: (value) {
                 if (value == 'generate_keys') {
                   showGenerateKeysBottomSheet(context);
                 } else if (value == 'generate_crc') {
                   Get.toNamed(AppRoutes.generateCrc);
+                } else if (value == 'add_institution') {
+                  showAddInstitutionBottomSheet(context);
                 }
               },
               itemBuilder: (context) => [
-                PopupMenuItem(
-                  child: Obx(
-                    () => Row(
-                      children: [
-                        Checkbox(
-                          value: controller.disableValidationObs.value,
-                          onChanged: controller.toggleValidation,
-                        ),
-                        GestureDetector(
-                          onTap: () => controller.toggleValidation(
-                            !controller.disableValidationObs.value,
+                if (kDebugMode)
+                  PopupMenuItem(
+                    child: Obx(
+                      () => Row(
+                        children: [
+                          Checkbox(
+                            value: controller.disableValidationObs.value,
+                            onChanged: controller.toggleValidation,
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
-                            child: Text('Disable Validation', style: AppStyles.normalText),
+                          GestureDetector(
+                            onTap: () => controller.toggleValidation(
+                              !controller.disableValidationObs.value,
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
+                              child: Text(
+                                'Disable Validation',
+                                style: AppStyles.normalText,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
                 const PopupMenuItem<String>(
                   value: 'generate_keys',
                   child: Text('Generate Keys', style: AppStyles.normalText),
@@ -66,6 +75,10 @@ class EmvcoGeneratorView extends GetView<EmvcoGeneratorController> {
                 const PopupMenuItem<String>(
                   value: 'generate_crc',
                   child: Text('Generate CRC', style: AppStyles.normalText),
+                ),
+                const PopupMenuItem<String>(
+                  value: 'add_institution',
+                  child: Text('Add Institution', style: AppStyles.normalText),
                 ),
               ],
             ),

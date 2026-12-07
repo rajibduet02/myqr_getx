@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../shared/utils/search_query.dart';
+import '../../../shared/widgets/app_search_field.dart';
 import '../controller/merchant_qr_controller.dart';
 import '../models/merchant_qr_merchant_channel_options.dart';
 import '../widgets/merchant_qr_tag26_sheet_theme.dart';
@@ -68,6 +70,7 @@ void showMerchantQrMerchantChannelBottomSheet(
                                 onTap: () => _openOptionPicker(
                                   context: context,
                                   title: 'Select Media',
+                                  searchHint: 'Search media...',
                                   options:
                                       MerchantQrMerchantChannelOptions.media,
                                   selectedCode: state.mediaCode,
@@ -88,6 +91,7 @@ void showMerchantQrMerchantChannelBottomSheet(
                                 onTap: () => _openOptionPicker(
                                   context: context,
                                   title: 'Select Transaction Location',
+                                  searchHint: 'Search transaction location...',
                                   options: MerchantQrMerchantChannelOptions
                                       .transactionLocation,
                                   selectedCode: state.transactionLocationCode,
@@ -108,6 +112,7 @@ void showMerchantQrMerchantChannelBottomSheet(
                                 onTap: () => _openOptionPicker(
                                   context: context,
                                   title: 'Select Merchant Presence',
+                                  searchHint: 'Search merchant presence...',
                                   options: MerchantQrMerchantChannelOptions
                                       .merchantPresence,
                                   selectedCode: state.merchantPresenceCode,
@@ -152,6 +157,7 @@ void showMerchantQrMerchantChannelBottomSheet(
 void _openOptionPicker({
   required BuildContext context,
   required String title,
+  required String searchHint,
   required List<MerchantQrMerchantChannelOption> options,
   required String? selectedCode,
   required ValueChanged<String> onSelected,
@@ -161,34 +167,126 @@ void _openOptionPicker({
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (sheetContext) {
-      final maxHeight = MediaQuery.of(sheetContext).size.height * 0.62;
-      return ClipRRect(
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(MerchantQrTag26SheetTheme.sheetRadius),
+      final bottomInset = MediaQuery.of(sheetContext).viewInsets.bottom;
+      return Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: _MerchantChannelOptionPickerSheet(
+          title: title,
+          searchHint: searchHint,
+          options: options,
+          selectedCode: selectedCode,
+          onSelected: onSelected,
         ),
-        child: Material(
-          color: MerchantQrTag26SheetTheme.sheetBackground,
-          child: SafeArea(
-            top: false,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: maxHeight),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const MerchantQrTag26SheetHandle(),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      MerchantQrTag26SheetTheme.horizontalPadding,
-                      0,
-                      MerchantQrTag26SheetTheme.horizontalPadding,
-                      12,
-                    ),
-                    child: Text(
-                      title,
-                      style: AppStyles.mediumText.copyWith(fontSize: 18),
+      );
+    },
+  );
+}
+
+class _MerchantChannelOptionPickerSheet extends StatefulWidget {
+  const _MerchantChannelOptionPickerSheet({
+    required this.title,
+    required this.searchHint,
+    required this.options,
+    required this.selectedCode,
+    required this.onSelected,
+  });
+
+  final String title;
+  final String searchHint;
+  final List<MerchantQrMerchantChannelOption> options;
+  final String? selectedCode;
+  final ValueChanged<String> onSelected;
+
+  @override
+  State<_MerchantChannelOptionPickerSheet> createState() =>
+      _MerchantChannelOptionPickerSheetState();
+}
+
+class _MerchantChannelOptionPickerSheetState
+    extends State<_MerchantChannelOptionPickerSheet> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<MerchantQrMerchantChannelOption> get _filteredItems {
+    final query = _searchController.text;
+    return widget.options
+        .where(
+          (item) => matchesSearchQuery(query, [
+            item.code,
+            item.label,
+            item.displayText,
+          ]),
+        )
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final maxHeight = MediaQuery.of(context).size.height * 0.62;
+    final options = _filteredItems;
+    final selectedCode = widget.selectedCode;
+    final onSelected = widget.onSelected;
+
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(MerchantQrTag26SheetTheme.sheetRadius),
+      ),
+      child: Material(
+        color: MerchantQrTag26SheetTheme.sheetBackground,
+        child: SafeArea(
+          top: false,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxHeight),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const MerchantQrTag26SheetHandle(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    MerchantQrTag26SheetTheme.horizontalPadding,
+                    0,
+                    MerchantQrTag26SheetTheme.horizontalPadding,
+                    12,
+                  ),
+                  child: Text(
+                    widget.title,
+                    style: AppStyles.mediumText.copyWith(fontSize: 18),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: MerchantQrTag26SheetTheme.horizontalPadding,
+                  ),
+                  child: Container(
+                    decoration: MerchantQrTag26SheetTheme.fieldDecoration(),
+                    child: TextField(
+                      controller: _searchController,
+                      cursorColor: AppColors.primary,
+                      style: AppStyles.formTextStyle,
+                      decoration: MerchantQrTag26SheetTheme.inputDecoration(
+                        hintText: widget.searchHint,
+                        prefixIcon: Icon(
+                          Icons.search_rounded,
+                          color: AppColors.primary.withValues(alpha: 0.75),
+                        ),
+                      ),
+                      onChanged: (_) => setState(() {}),
                     ),
                   ),
-                  const Divider(height: 1, color: MerchantQrTag26SheetTheme.divider),
+                ),
+                const SizedBox(height: 12),
+                const Divider(
+                  height: 1,
+                  color: MerchantQrTag26SheetTheme.divider,
+                ),
+                if (options.isEmpty)
+                  const AppSearchNoResults()
+                else
                   Flexible(
                     child: ListView.separated(
                       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -243,14 +341,13 @@ void _openOptionPicker({
                       },
                     ),
                   ),
-                ],
-              ),
+              ],
             ),
           ),
         ),
-      );
-    },
-  );
+      ),
+    );
+  }
 }
 
 class _MerchantChannelSheetHeader extends StatelessWidget {

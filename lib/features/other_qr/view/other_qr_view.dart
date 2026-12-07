@@ -43,6 +43,8 @@ class OtherQrView extends GetView<OtherQrController> {
                         value: controller.selectedQrType.value,
                         hint: const Text('Choose QR type', style: AppStyles.normalText),
                         icon: const FaIcon(FontAwesomeIcons.angleDown, color: AppColors.primary),
+                        searchHint: 'Search QR type...',
+                        searchText: (type) => type,
                         items: controller.qrTypes
                             .map(
                               (type) => DropdownMenuItem<String>(
@@ -122,7 +124,7 @@ class OtherQrView extends GetView<OtherQrController> {
                   ),
                 ),
               ),
-              AdBannerWidget(slot: controller.adService.overlay),
+              const AdBannerWidget(placement: AdPlacement.otherQr),
             ],
           ),
         ),
