@@ -4,7 +4,9 @@ import 'package:get/get.dart';
 
 import '../../../core/constants/attoqr_assets.dart';
 import '../../../core/routes/app_routes.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../shared/widgets/app_content_sheet.dart';
 import '../../../shared/widgets/app_nav_tabs.dart';
 import '../../../shared/widgets/attoqr_icon.dart';
 import '../../../shared/widgets/glass_app_bar.dart';
@@ -101,11 +103,17 @@ class EmvcoGeneratorView extends GetView<EmvcoGeneratorController> {
                 ),
               ],
             ),
-            body: const TabBarView(
-              children: [
-                MerchantQrView(),
-                ClientQrView(),
-              ],
+            body: ColoredBox(
+              color: AppColors.primary,
+              child: AppContentSheet(
+                child: TabBarView(
+                  controller: tabController,
+                  children: const [
+                    MerchantQrView(),
+                    ClientQrView(),
+                  ],
+                ),
+              ),
             ),
           );
         },

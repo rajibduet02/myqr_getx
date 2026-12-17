@@ -12,6 +12,7 @@ class GlassAppBar {
     Widget? leading,
     bool automaticallyImplyLeading = true,
     bool showBackLabel = false,
+    bool centerTitle = false,
   }) {
     return AppTopBar(
       title: title,
@@ -20,6 +21,7 @@ class GlassAppBar {
       leading: leading,
       automaticallyImplyLeading: automaticallyImplyLeading,
       showBackLabel: showBackLabel,
+      centerTitle: centerTitle,
     );
   }
 }

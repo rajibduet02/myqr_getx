@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../core/constants/attoqr_assets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_gradients.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import 'attoqr_icon.dart';
@@ -18,6 +18,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.bottom,
     this.automaticallyImplyLeading = true,
     this.showBackLabel = false,
+    this.centerTitle = false,
   });
 
   final Widget title;
@@ -26,6 +27,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   final PreferredSizeWidget? bottom;
   final bool automaticallyImplyLeading;
   final bool showBackLabel;
+  final bool centerTitle;
 
   @override
   Size get preferredSize {
@@ -70,6 +72,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
         style: AppTypography.appBar,
         child: title,
       ),
+      centerTitle: centerTitle,
       actions: actions,
       leading: resolvedLeading,
       automaticallyImplyLeading: false,
@@ -77,12 +80,25 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
+      foregroundColor: AppColors.white,
       systemOverlayStyle: SystemUiOverlayStyle.light,
-      flexibleSpace: Container(
-        decoration: BoxDecoration(
-          gradient: AppGradients.brand,
-          boxShadow: AppShadows.appBar,
-        ),
+      flexibleSpace: Stack(
+        fit: StackFit.expand,
+        children: [
+          const DecoratedBox(
+            decoration: BoxDecoration(gradient: AppGradients.brand),
+          ),
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.35,
+              child: SvgPicture.asset(
+                AttoQrAssets.headerGradient,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -52,4 +52,12 @@ class AttoQrAssets {
   static const layers = 'layers';
   static const bolt = 'bolt';
   static const grid = 'grid';
+  static const paymentCard = 'payment-card';
+  static const paymentOperator = 'payment-operator';
+  static const businessCard = 'business-card';
+  static const idCard = 'id-card';
+  static const atm = 'atm';
+  static const currency = 'currency';
+  static const calendar = 'calendar';
+  static const video = 'video';
 }

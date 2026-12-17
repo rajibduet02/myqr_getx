@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/attoqr_assets.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../shared/widgets/app_content_sheet.dart';
 import '../../../shared/widgets/app_nav_tabs.dart';
 import '../../../shared/widgets/glass_app_bar.dart';
 import '../../../shared/widgets/glass_scaffold.dart';
@@ -53,6 +55,7 @@ class _HomeTabScaffoldState extends State<_HomeTabScaffold>
     return GlassScaffold(
       appBar: GlassAppBar.build(
         title: const Text('AttoQR', style: AppStyles.appBarText),
+        automaticallyImplyLeading: false,
         actions: [
           const PrivacyMenuButton(),
           AnimatedBuilder(
@@ -72,19 +75,25 @@ class _HomeTabScaffoldState extends State<_HomeTabScaffold>
             AppNavTabItem(label: 'Scan', iconName: AttoQrAssets.scan),
             AppNavTabItem(label: 'Generate', iconName: AttoQrAssets.generate),
             AppNavTabItem(
-              label: 'Knowledge',
+              label: 'Knowledge Base',
               iconName: AttoQrAssets.knowledgeBase,
             ),
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: const [
-          ScanView(),
-          GenerateView(),
-          KnowledgeBaseView(),
-        ],
+      body: ColoredBox(
+        // Match the lower header orange so rounded sheet corners blend cleanly.
+        color: AppColors.primary,
+        child: AppContentSheet(
+          child: TabBarView(
+            controller: _tabController,
+            children: const [
+              ScanView(),
+              GenerateView(),
+              KnowledgeBaseView(),
+            ],
+          ),
+        ),
       ),
     );
   }

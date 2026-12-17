@@ -19,10 +19,10 @@ class PrivacyMenuButton extends StatelessWidget {
     return IconButton(
       tooltip: 'Privacy',
       onPressed: () => _showPrivacyDialog(context),
-      icon: AttoQrIcon(
+      icon: const AttoQrIcon(
         AttoQrAssets.shieldInfo,
         size: AppSpacing.iconSize,
-        tone: AttoQrIconTone.navy,
+        tone: AttoQrIconTone.white,
       ),
     );
   }

@@ -5,31 +5,37 @@ import 'app_colors.dart';
 class AppGradients {
   AppGradients._();
 
+  /// Header gradient matched to the mock / SVG asset (warm orange, not yellow→red).
   static const brand = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [AppColors.gradientStart, AppColors.gradientEnd],
-  );
-
-  static const brandDiagonal = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [AppColors.gradientStart, AppColors.gradientEnd],
+    colors: [
+      AppColors.gradientStart,
+      AppColors.gradientMid,
+      AppColors.gradientEnd,
+    ],
+    stops: [0.0, 0.48, 1.0],
   );
+
+  static const brandDiagonal = brand;
 
   static const header = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [AppColors.gradientStart, AppColors.gradientEnd],
+    colors: [
+      AppColors.gradientStart,
+      AppColors.gradientMid,
+      AppColors.gradientEnd,
+    ],
+    stops: [0.0, 0.55, 1.0],
   );
 
   static const softPeach = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
     colors: [
+      AppColors.peach,
       AppColors.background,
-      Color(0xFFFFF1EA),
-      Color(0xFFFFE8DC),
     ],
   );
 }

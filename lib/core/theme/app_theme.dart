@@ -39,6 +39,7 @@ class AppTheme {
       primaryColor: AppColors.primary,
       scaffoldBackgroundColor: AppColors.background,
       canvasColor: AppColors.background,
+      // Keep Material surfaces aligned with the cool content sheet from the mock.
       colorScheme: colorScheme,
       textTheme: interText.apply(
         bodyColor: AppColors.textPrimary,
