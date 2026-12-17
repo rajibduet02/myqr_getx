@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/attoqr_assets.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../shared/widgets/app_nav_tabs.dart';
 import '../../../shared/widgets/glass_app_bar.dart';
 import '../../../shared/widgets/glass_scaffold.dart';
 import '../../generate/view/generate_view.dart';
@@ -64,12 +66,15 @@ class _HomeTabScaffoldState extends State<_HomeTabScaffold>
             },
           ),
         ],
-        bottom: TabBar(
+        bottom: AppNavTabs(
           controller: _tabController,
-          tabs: const [
-            Tab(icon: Icon(Icons.qr_code_scanner_outlined), text: 'Scan'),
-            Tab(icon: Icon(Icons.create_outlined), text: 'Generate'),
-            Tab(icon: Icon(Icons.help_center_sharp), text: 'Knowledge Base'),
+          items: const [
+            AppNavTabItem(label: 'Scan', iconName: AttoQrAssets.scan),
+            AppNavTabItem(label: 'Generate', iconName: AttoQrAssets.generate),
+            AppNavTabItem(
+              label: 'Knowledge',
+              iconName: AttoQrAssets.knowledgeBase,
+            ),
           ],
         ),
       ),

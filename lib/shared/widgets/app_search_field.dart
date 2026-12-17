@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/attoqr_assets.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_styles.dart';
+import 'attoqr_icon.dart';
 
-/// Search input for selection lists.
-///
-/// Must stay visually identical to the search field in the Tag 26
-/// institution pickers (`MerchantQrTag26SheetTheme.fieldDecoration` /
-/// `inputDecoration` with a `search_rounded` prefix icon).
+/// Search input for selection lists and searchable dropdowns.
 class AppSearchField extends StatelessWidget {
   const AppSearchField({
     super.key,
@@ -16,11 +15,6 @@ class AppSearchField extends StatelessWidget {
     required this.onChanged,
   });
 
-  static const _fieldFill = Color(0xFFF7F8FA);
-  static const _fieldBorder = Color(0xFFE3E6EA);
-  static const _placeholder = Color(0xFF9AA3AD);
-  static const _fieldRadius = 14.0;
-
   final TextEditingController controller;
   final String hintText;
   final ValueChanged<String> onChanged;
@@ -28,10 +22,11 @@ class AppSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: const BoxConstraints(minHeight: AppSpacing.inputHeight),
       decoration: BoxDecoration(
-        color: _fieldFill,
-        borderRadius: BorderRadius.circular(_fieldRadius),
-        border: Border.all(color: _fieldBorder, width: 1),
+        color: AppColors.inputBackground,
+        borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: TextField(
         controller: controller,
@@ -40,10 +35,12 @@ class AppSearchField extends StatelessWidget {
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: AppStyles.formTextStyle.copyWith(color: _placeholder),
-          prefixIcon: Icon(
-            Icons.search_rounded,
-            color: AppColors.primary.withValues(alpha: 0.75),
+          hintStyle: AppStyles.formTextStyle.copyWith(
+            color: AppColors.textSecondary,
+          ),
+          prefixIcon: const Padding(
+            padding: EdgeInsets.all(12),
+            child: AttoQrIcon(AttoQrAssets.search, tone: AttoQrIconTone.orange),
           ),
           filled: true,
           fillColor: Colors.transparent,
@@ -76,7 +73,7 @@ class AppSearchNoResults extends StatelessWidget {
       child: Text(
         message,
         textAlign: TextAlign.center,
-        style: AppStyles.formTextStyle.copyWith(color: const Color(0xFF7A828A)),
+        style: AppStyles.formTextStyle.copyWith(color: AppColors.textSecondary),
       ),
     );
   }

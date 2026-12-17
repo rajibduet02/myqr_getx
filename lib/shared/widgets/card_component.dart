@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'glass_container.dart';
+import '../../core/theme/app_spacing.dart';
+import 'app_card.dart';
 
 class CardComponent extends StatelessWidget {
   final Color? color;
@@ -20,11 +21,11 @@ class CardComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassContainer(
+    return AppCard(
       margin: margin ?? const EdgeInsets.only(bottom: 8, top: 8),
       padding: padding ?? EdgeInsets.zero,
-      color: color,
-      strong: true,
+      color: color ?? Colors.white,
+      borderRadius: AppSpacing.cardRadius,
       onTap: onTap,
       child: child,
     );

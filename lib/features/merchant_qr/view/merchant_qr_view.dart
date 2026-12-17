@@ -10,6 +10,7 @@ import '../../../core/theme/app_styles.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/ad_banner_widget.dart';
 import '../../../shared/widgets/app_dropdown.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
 import '../../../shared/widgets/glass_container.dart';
 import '../controller/merchant_qr_controller.dart';
 import '../widgets/merchant_form_widgets.dart';
@@ -73,32 +74,18 @@ class MerchantQrView extends GetView<MerchantQrController> {
                 ],
               ),
             ),
-            Center(
-              child: SizedBox(
-                width: 180,
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: ElevatedButton(
-                    style: AppStyles.primaryButtonStyle,
-                    onPressed: () {
-                      if (!c.attemptGenerateMerchantQr()) {
-                        return;
-                      }
-                      final qr = c.buildFinalQr();
-                      Get.toNamed(AppRoutes.qrGeneratedImage, arguments: qr);
-                    },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.qr_code_sharp),
-                        Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: Text('Generate', style: AppStyles.buttonText),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: AppGradientButton(
+                label: 'Generate',
+                onPressed: () {
+                  if (!c.attemptGenerateMerchantQr()) {
+                    return;
+                  }
+                  final qr = c.buildFinalQr();
+                  Get.toNamed(AppRoutes.qrGeneratedImage, arguments: qr);
+                },
+                icon: const Icon(Icons.qr_code_sharp, color: AppColors.white),
               ),
             ),
             const AdBannerWidget(placement: AdPlacement.merchantQr),

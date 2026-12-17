@@ -1,9 +1,9 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/glass_theme.dart';
+import '../../core/theme/app_gradients.dart';
+import '../../core/theme/app_shadows.dart';
+import '../../core/theme/app_spacing.dart';
 
 class GlassFab extends StatelessWidget {
   const GlassFab({
@@ -21,27 +21,24 @@ class GlassFab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: tooltip,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(
-            sigmaX: GlassTheme.blurLight,
-            sigmaY: GlassTheme.blurLight,
-          ),
-          child: Material(
-            color: AppColors.primary.withValues(alpha: GlassTheme.buttonOpacity),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
-              side: BorderSide(color: GlassTheme.borderColor),
+      child: Material(
+        color: Colors.transparent,
+        elevation: 0,
+        child: InkWell(
+          onTap: onPressed,
+          customBorder: const CircleBorder(),
+          child: Ink(
+            width: AppSpacing.minTouchTarget + 8,
+            height: AppSpacing.minTouchTarget + 8,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: AppGradients.brand,
+              boxShadow: AppShadows.button,
             ),
-            elevation: 0,
-            child: InkWell(
-              onTap: onPressed,
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: 56,
-                height: 56,
-                child: Center(child: child),
+            child: Center(
+              child: IconTheme(
+                data: const IconThemeData(color: AppColors.white, size: 24),
+                child: child,
               ),
             ),
           ),

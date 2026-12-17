@@ -1,9 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/glass_theme.dart';
+import '../../core/theme/app_shadows.dart';
+import '../../core/theme/app_spacing.dart';
 
 class GlassContainer extends StatelessWidget {
   const GlassContainer({
@@ -33,30 +32,19 @@ class GlassContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = borderRadius ?? GlassTheme.borderRadius;
-    final fill = color ??
-        (strong ? GlassTheme.glassFillStrong : GlassTheme.glassFill);
+    final radius = borderRadius ?? AppSpacing.cardRadius;
 
-    Widget content = ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: blur ?? GlassTheme.blur,
-          sigmaY: blur ?? GlassTheme.blur,
-        ),
-        child: Container(
-          width: width,
-          height: height,
-          padding: padding,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(radius),
-            color: fill,
-            border: Border.all(color: GlassTheme.borderColor, width: 1.2),
-            boxShadow: GlassTheme.shadow,
-          ),
-          child: child,
-        ),
+    Widget content = Container(
+      width: width,
+      height: height,
+      padding: padding,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        color: color ?? AppColors.card,
+        border: Border.all(color: AppColors.border, width: 1),
+        boxShadow: strong ? AppShadows.card : AppShadows.soft,
       ),
+      child: child,
     );
 
     if (onTap != null) {
@@ -65,8 +53,8 @@ class GlassContainer extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(radius),
-          splashColor: AppColors.primary.withValues(alpha: 0.12),
-          highlightColor: AppColors.white.withValues(alpha: 0.08),
+          splashColor: AppColors.primary.withValues(alpha: 0.08),
+          highlightColor: AppColors.primary.withValues(alpha: 0.04),
           child: content,
         ),
       );

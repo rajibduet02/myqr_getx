@@ -1,9 +1,6 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/glass_theme.dart';
+import 'app_top_bar.dart';
 
 class GlassAppBar {
   GlassAppBar._();
@@ -14,32 +11,15 @@ class GlassAppBar {
     List<Widget>? actions,
     Widget? leading,
     bool automaticallyImplyLeading = true,
+    bool showBackLabel = false,
   }) {
-    return AppBar(
+    return AppTopBar(
       title: title,
       bottom: bottom,
       actions: actions,
       leading: leading,
       automaticallyImplyLeading: automaticallyImplyLeading,
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      flexibleSpace: ClipRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(
-            sigmaX: GlassTheme.blur,
-            sigmaY: GlassTheme.blur,
-          ),
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: GlassTheme.appBarOpacity),
-              border: Border(
-                bottom: BorderSide(color: GlassTheme.borderColor),
-              ),
-            ),
-          ),
-        ),
-      ),
+      showBackLabel: showBackLabel,
     );
   }
 }

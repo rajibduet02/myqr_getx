@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/constants/attoqr_assets.dart';
 import '../../../core/constants/privacy_policy_config.dart';
 import '../../../core/services/consent_service.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_styles.dart';
-import '../../../core/theme/glass_theme.dart';
-import '../../../shared/widgets/glass_container.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/attoqr_icon.dart';
 
 class PrivacyMenuButton extends StatelessWidget {
   const PrivacyMenuButton({super.key});
@@ -17,7 +19,11 @@ class PrivacyMenuButton extends StatelessWidget {
     return IconButton(
       tooltip: 'Privacy',
       onPressed: () => _showPrivacyDialog(context),
-      icon: const Icon(Icons.privacy_tip_outlined),
+      icon: AttoQrIcon(
+        AttoQrAssets.shieldInfo,
+        size: AppSpacing.iconSize,
+        tone: AttoQrIconTone.navy,
+      ),
     );
   }
 }
@@ -42,18 +48,18 @@ Future<void> _showPrivacyDialog(BuildContext context) async {
         elevation: 0,
         contentPadding: EdgeInsets.zero,
         insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-        content: GlassContainer(
-          strong: true,
-          color: AppColors.white.withValues(alpha: 0.94),
+        content: AppCard(
+          showShadow: true,
           padding: const EdgeInsets.fromLTRB(20, 22, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(
-                Icons.privacy_tip_outlined,
-                color: AppColors.primary,
-                size: 34,
+              Center(
+                child: AttoQrIcon(
+                  AttoQrAssets.shieldCheck,
+                  size: 40,
+                ),
               ),
               const SizedBox(height: 10),
               Text(
@@ -66,7 +72,7 @@ Future<void> _showPrivacyDialog(BuildContext context) async {
                 'Choose what you want to review.',
                 style: AppStyles.formTextStyle.copyWith(
                   fontSize: 14,
-                  color: AppColors.charcoalLight,
+                  color: AppColors.textSecondary,
                   height: 1.35,
                 ),
                 textAlign: TextAlign.center,
@@ -100,7 +106,7 @@ Future<void> _showPrivacyDialog(BuildContext context) async {
                   'Privacy policy URL has not been configured yet.',
                   style: AppStyles.formTextStyle.copyWith(
                     fontSize: 14,
-                    color: AppColors.charcoalLight,
+                    color: AppColors.textSecondary,
                     height: 1.35,
                   ),
                   textAlign: TextAlign.center,
@@ -109,20 +115,18 @@ Future<void> _showPrivacyDialog(BuildContext context) async {
               TextButton(
                 onPressed: () => Navigator.of(dialogContext).pop(),
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.charcoal,
-                  backgroundColor: AppColors.charcoal.withValues(alpha: 0.08),
+                  foregroundColor: AppColors.textPrimary,
+                  backgroundColor: AppColors.inputBackground,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(
-                      GlassTheme.borderRadiusSmall,
-                    ),
+                    borderRadius: BorderRadius.circular(AppSpacing.buttonRadius),
                   ),
                 ),
                 child: Text(
                   'Close',
                   style: AppStyles.formTextStyle.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.charcoal,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),
@@ -151,10 +155,10 @@ class _PrivacyChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(GlassTheme.borderRadiusSmall);
+    final radius = BorderRadius.circular(AppSpacing.inputRadius);
 
     return Material(
-      color: AppColors.primary.withValues(alpha: 0.06),
+      color: AppColors.iconContainer,
       borderRadius: radius,
       child: InkWell(
         onTap: onTap,
@@ -164,7 +168,7 @@ class _PrivacyChoice extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: radius,
             border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.18),
+              color: AppColors.primary.withValues(alpha: 0.2),
             ),
           ),
           child: Row(
@@ -174,8 +178,8 @@ class _PrivacyChoice extends StatelessWidget {
                 height: 40,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10),
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(AppSpacing.iconContainerRadius),
                 ),
                 child: Icon(icon, color: AppColors.primary, size: 22),
               ),
@@ -189,7 +193,7 @@ class _PrivacyChoice extends StatelessWidget {
                       style: AppStyles.formTextStyle.copyWith(
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
-                        color: AppColors.charcoal,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -197,7 +201,7 @@ class _PrivacyChoice extends StatelessWidget {
                       subtitle,
                       style: AppStyles.formTextStyle.copyWith(
                         fontSize: 13,
-                        color: AppColors.charcoalLight,
+                        color: AppColors.textSecondary,
                         height: 1.3,
                       ),
                     ),
@@ -208,7 +212,7 @@ class _PrivacyChoice extends StatelessWidget {
               Icon(
                 opensExternally ? Icons.open_in_new : Icons.chevron_right,
                 size: opensExternally ? 18 : 22,
-                color: AppColors.charcoalLight,
+                color: AppColors.textSecondary,
               ),
             ],
           ),

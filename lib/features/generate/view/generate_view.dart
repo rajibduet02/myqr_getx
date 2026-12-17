@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/attoqr_assets.dart';
 import '../../../core/routes/app_routes.dart';
-import '../../../core/theme/app_styles.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/ad_banner_widget.dart';
-import '../../../shared/widgets/glass_container.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
+import '../../../shared/widgets/app_icon_container.dart';
+import '../../../shared/widgets/app_secondary_button.dart';
+import '../../../shared/widgets/attoqr_icon.dart';
 import '../binding/generate_binding.dart';
 import '../controller/generate_controller.dart';
 
@@ -20,70 +27,127 @@ class GenerateView extends GetView<GenerateController> {
     return Scaffold(
       primary: false,
       backgroundColor: Colors.transparent,
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          ButtonBar(
-            alignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ElevatedButton(
-                style: AppStyles.primaryButtonStyle,
-                onPressed: () => Get.toNamed(AppRoutes.emvcoGenerator),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * .32,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.qr_code),
-                      const SizedBox(width: 10),
-                      Text('EMV CO', style: AppStyles.buttonText),
-                    ],
-                  ),
-                ),
-              ),
-              ElevatedButton(
-                style: AppStyles.secondaryButtonStyle,
-                onPressed: () => Get.toNamed(AppRoutes.otherQr),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * .33,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.qr_code),
-                      const SizedBox(width: 10),
-                      Text('OTHERS', style: AppStyles.buttonText),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screenPadding,
+            AppSpacing.md,
+            AppSpacing.screenPadding,
+            AppSpacing.xxl,
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: GlassContainer(
-              strong: true,
-              padding: const EdgeInsets.all(20),
+          children: [
+            AppCard(
               child: Column(
                 children: [
-                  Icon(Icons.qr_code_2, size: 48, color: AppStyles.mediumText.color),
-                  const SizedBox(height: 12),
+                  SvgPicture.asset(
+                    AttoQrAssets.generateIllustration,
+                    width: 160,
+                    height: 160,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
                   Text(
                     'Generate QR Codes',
-                    style: AppStyles.mediumText,
+                    style: AppTypography.title,
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Choose EMV CO merchant QR or other QR types',
-                    style: AppStyles.normalText,
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    'Create EMVCo merchant or client QR codes, or generate other everyday QR types.',
+                    style: AppTypography.bodySmall,
                     textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
-          ),
-          const AdBannerWidget(placement: AdPlacement.generateTab),
-        ],
+            const SizedBox(height: AppSpacing.lg),
+            AppCard(
+              onTap: () => Get.toNamed(AppRoutes.emvcoGenerator),
+              child: Row(
+                children: [
+                  const AppIconContainer(
+                    child: AttoQrIcon(
+                      AttoQrAssets.merchant,
+                      tone: AttoQrIconTone.orange,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('EMVCo QR', style: AppTypography.titleSmall),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Merchant and client payment QR',
+                          style: AppTypography.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const AttoQrIcon(
+                    AttoQrAssets.chevronRight,
+                    tone: AttoQrIconTone.navy,
+                    size: 20,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppCard(
+              onTap: () => Get.toNamed(AppRoutes.otherQr),
+              child: Row(
+                children: [
+                  const AppIconContainer(
+                    child: AttoQrIcon(
+                      AttoQrAssets.grid,
+                      tone: AttoQrIconTone.orange,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Other QR', style: AppTypography.titleSmall),
+                        const SizedBox(height: 4),
+                        Text(
+                          'URL, text, email, SMS, Wi-Fi and more',
+                          style: AppTypography.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const AttoQrIcon(
+                    AttoQrAssets.chevronRight,
+                    tone: AttoQrIconTone.navy,
+                    size: 20,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            AppGradientButton(
+              label: 'Open EMVCo Generator',
+              onPressed: () => Get.toNamed(AppRoutes.emvcoGenerator),
+              icon: const AttoQrIcon(
+                AttoQrAssets.generate,
+                tone: AttoQrIconTone.white,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            AppSecondaryButton(
+              label: 'Open Other QR',
+              onPressed: () => Get.toNamed(AppRoutes.otherQr),
+              icon: const AttoQrIcon(
+                AttoQrAssets.grid,
+                tone: AttoQrIconTone.navy,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            const AdBannerWidget(placement: AdPlacement.generateTab),
+          ],
+        ),
       ),
     );
   }

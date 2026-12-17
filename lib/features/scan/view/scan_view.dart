@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/attoqr_assets.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/ad_banner_widget.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/app_empty_state.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
+import '../../../shared/widgets/app_secondary_button.dart';
+import '../../../shared/widgets/attoqr_icon.dart';
 import '../../../shared/widgets/card_component.dart';
 import '../../../shared/widgets/glass_container.dart';
 import '../../../shared/widgets/glass_fab.dart';
@@ -26,40 +35,38 @@ class ScanView extends GetView<ScanController> {
       backgroundColor: Colors.transparent,
       body: Column(
         children: [
-          ButtonBar(
-            alignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ElevatedButton(
-                style: AppStyles.primaryButtonStyle,
-                onPressed: controller.scanFromCamera,
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * .32,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.camera_enhance_sharp),
-                      const SizedBox(width: 10),
-                      Text('CAMERA', style: AppStyles.buttonText),
-                    ],
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.screenPadding,
+              AppSpacing.md,
+              AppSpacing.screenPadding,
+              AppSpacing.sm,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: AppGradientButton(
+                    label: 'Camera',
+                    onPressed: controller.scanFromCamera,
+                    icon: const AttoQrIcon(
+                      AttoQrAssets.camera,
+                      tone: AttoQrIconTone.white,
+                    ),
                   ),
                 ),
-              ),
-              ElevatedButton(
-                style: AppStyles.secondaryButtonStyle,
-                onPressed: controller.scanFromGallery,
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * .33,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.photo_album_sharp),
-                      const SizedBox(width: 10),
-                      Text('GALLERY', style: AppStyles.buttonText),
-                    ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: AppSecondaryButton(
+                    label: 'Gallery',
+                    onPressed: controller.scanFromGallery,
+                    icon: const AttoQrIcon(
+                      AttoQrAssets.gallery,
+                      tone: AttoQrIconTone.navy,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           Obx(
             () {
@@ -67,7 +74,12 @@ class ScanView extends GetView<ScanController> {
                 return const SizedBox.shrink();
               }
               return Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenPadding,
+                  0,
+                  AppSpacing.screenPadding,
+                  AppSpacing.sm,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -83,13 +95,19 @@ class ScanView extends GetView<ScanController> {
                             style: AppStyles.normalText,
                             decoration: GlassTheme.searchDecoration(
                               labelText: 'Search Fields',
-                              prefixIcon: const Icon(Icons.search, color: AppColors.primary),
+                              prefixIcon: const Padding(
+                                padding: EdgeInsets.all(12),
+                                child: AttoQrIcon(
+                                  AttoQrAssets.search,
+                                  tone: AttoQrIconTone.orange,
+                                ),
+                              ),
                               suffixIcon: controller.searchController.text.isNotEmpty
                                   ? IconButton(
                                       tooltip: 'Clear search',
-                                      icon: const Icon(
-                                        Icons.clear,
-                                        color: AppColors.primary,
+                                      icon: const AttoQrIcon(
+                                        AttoQrAssets.close,
+                                        tone: AttoQrIconTone.orange,
                                       ),
                                       onPressed: controller.clearSearch,
                                     )
@@ -100,14 +118,19 @@ class ScanView extends GetView<ScanController> {
                         ),
                       ),
                     GlassContainer(
-                      margin: EdgeInsets.only(left: controller.isRaw.value ? 0 : 8),
+                      margin: EdgeInsets.only(
+                        left: controller.isRaw.value ? 0 : 8,
+                      ),
                       strong: true,
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 4,
+                      ),
                       borderRadius: GlassTheme.borderRadiusSmall,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text('Raw Data', style: AppStyles.normalText),
+                          Text('Raw Data', style: AppStyles.normalText),
                           Checkbox(
                             value: controller.isRaw.value,
                             onChanged: controller.toggleRaw,
@@ -129,7 +152,10 @@ class ScanView extends GetView<ScanController> {
             ? GlassFab(
                 tooltip: 'Back to main data',
                 onPressed: controller.backToMainData,
-                child: const Icon(Icons.arrow_back, color: Colors.white),
+                child: const AttoQrIcon(
+                  AttoQrAssets.back,
+                  tone: AttoQrIconTone.white,
+                ),
               )
             : const SizedBox.shrink(),
       ),
@@ -146,7 +172,12 @@ class ScanView extends GetView<ScanController> {
               () {
                 final bottomPadding = _validationBottomPadding(context);
                 return Padding(
-                  padding: EdgeInsets.fromLTRB(10, 0, 10, bottomPadding),
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.screenPadding,
+                    0,
+                    AppSpacing.screenPadding,
+                    bottomPadding,
+                  ),
                   child: GlassContainer(
                     strong: true,
                     padding: const EdgeInsets.all(12),
@@ -157,11 +188,10 @@ class ScanView extends GetView<ScanController> {
                       decoration: GlassTheme.inputDecoration(
                         hintText: 'Raw QR data',
                         prefixIcon: const Padding(
-                          padding: EdgeInsets.all(0),
-                          child: Icon(
-                            Icons.qr_code_scanner_rounded,
-                            size: 30,
-                            color: AppColors.primary,
+                          padding: EdgeInsets.all(12),
+                          child: AttoQrIcon(
+                            AttoQrAssets.scan,
+                            tone: AttoQrIconTone.orange,
                           ),
                         ),
                         multiline: true,
@@ -181,7 +211,7 @@ class ScanView extends GetView<ScanController> {
         child: _buildEmvcoResultStack(
           context,
           scrollChild: Padding(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             child: GlassContainer(
               strong: true,
               padding: const EdgeInsets.all(4),
@@ -206,19 +236,32 @@ class ScanView extends GetView<ScanController> {
     return Obx(
       () {
         if (!controller.showNormalQr.value) {
-          return const Expanded(child: SizedBox.shrink());
+          return Expanded(
+            child: AppEmptyState(
+              title: 'Scan a QR code',
+              message:
+                  'Use the camera or gallery to decode EMVCo payment QR codes and other QR content.',
+              illustration: SvgPicture.asset(
+                AttoQrAssets.scannerIllustration,
+                width: 200,
+                height: 200,
+              ),
+            ),
+          );
         }
         return Expanded(
           child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: GlassContainer(
-              strong: true,
-              padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.screenPadding),
+            child: AppCard(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(controller.contentType.value, style: AppStyles.mediumText),
-                  const SizedBox(height: 30),
+                  Text(
+                    controller.contentType.value,
+                    style: AppTypography.title,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
                   InkWell(
                     onTap: controller.launchContent,
                     child: TextFormField(
@@ -279,64 +322,52 @@ class ScanView extends GetView<ScanController> {
   Widget _fieldItem(BuildContext context, int index) {
     final field = controller.fieldDetails[index];
     return CardComponent(
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Text(
-              ' ${field.tag} - ${field.specification.Name.toUpperCase()}',
-              style: AppStyles.mediumText,
-            ),
+          Text(
+            '${field.tag} - ${field.specification.Name.toUpperCase()}',
+            style: AppStyles.mediumText,
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-            child: Text(field.value, style: AppStyles.mediumText),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          const SizedBox(height: 8),
+          Text(field.value, style: AppTypography.bodyMedium),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
             children: [
-              Text('Format  : ${field.specification.Format}', style: AppStyles.normalText),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                child: Text('Length  : ${field.specification.Length}', style: AppStyles.normalText),
+              Text(
+                'Format: ${field.specification.Format}',
+                style: AppStyles.secondaryText,
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                child: Text('Presence  : ${field.specification.Presence}', style: AppStyles.normalText),
+              Text(
+                'Length: ${field.specification.Length}',
+                style: AppStyles.secondaryText,
+              ),
+              Text(
+                'Presence: ${field.specification.Presence}',
+                style: AppStyles.secondaryText,
               ),
             ],
           ),
-          const Padding(
-            padding: EdgeInsets.all(10),
-            child: Text('-------', style: AppStyles.normalText),
-          ),
+          const Divider(height: 24),
           if (controller.shouldShowExtractButton(field))
             Padding(
-              padding: const EdgeInsets.all(10),
-              child: SizedBox(
-                width: 150,
-                child: ElevatedButton(
-                  style: AppStyles.primaryButtonStyle,
-                  onPressed: () => controller.onExtractTap(field),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.info),
-                      Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Text('Extract', style: AppStyles.buttonText),
-                      ),
-                    ],
-                  ),
+              padding: const EdgeInsets.only(bottom: 10),
+              child: AppGradientButton(
+                label: 'Extract',
+                expanded: false,
+                onPressed: () => controller.onExtractTap(field),
+                icon: const AttoQrIcon(
+                  AttoQrAssets.info,
+                  tone: AttoQrIconTone.white,
                 ),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Text(
-              'Comments :  ${field.specification.Comments}',
-              style: AppStyles.normalText,
-            ),
+          Text(
+            'Comments: ${field.specification.Comments}',
+            style: AppStyles.normalText,
           ),
         ],
       ),

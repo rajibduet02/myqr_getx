@@ -1,34 +1,56 @@
 import 'package:flutter/material.dart';
 
-/// attoEXA SOLUTIONS brand palette.
+/// AttoQR Material 3 brand palette and surface tokens.
 class AppColors {
   AppColors._();
 
-  static const primary = Color(0xFFFF5722);
-  static const primaryLight = Color(0xFFFF7043);
-  static const primaryDark = Color(0xFFE64A19);
+  static const primary = Color(0xFFFF5A1F);
+  static const primaryLight = Color(0xFFFF9800);
+  static const primaryDark = Color(0xFFFF3D00);
 
-  static const charcoal = Color(0xFF333333);
-  static const charcoalDark = Color(0xFF212121);
-  static const charcoalLight = Color(0xFF555555);
+  static const gradientStart = Color(0xFFFF9800);
+  static const gradientEnd = Color(0xFFFF3D00);
+
+  static const textPrimary = Color(0xFF10172F);
+  static const textSecondary = Color(0xFF667085);
+
+  static const charcoal = textPrimary;
+  static const charcoalDark = Color(0xFF0B1020);
+  static const charcoalLight = textSecondary;
 
   static const white = Colors.white;
-  static const background = Colors.white;
-  static const surfaceTint = Color(0x14FF5722);
+  static const background = Color(0xFFFFF8F5);
+  static const card = Color(0xFFFFFFFF);
+  static const iconContainer = Color(0xFFFFECE3);
+  static const inputBackground = Color(0xFFF5F6FA);
+  static const border = Color(0xFFD9DDE7);
+  static const surfaceTint = Color(0x14FF5A1F);
+
+  static const success = Color(0xFF12B76A);
+  static const successSoft = Color(0xFFECFDF3);
+  static const error = Color(0xFFD92D20);
+  static const errorSoft = Color(0xFFFEF3F2);
+  static const warning = Color(0xFFF79009);
+  static const warningSoft = Color(0xFFFFFAEB);
+  static const info = Color(0xFF1570EF);
+  static const infoSoft = Color(0xFFEFF8FF);
+
+  static const disabled = Color(0xFFB0B7C3);
+  static const disabledBackground = Color(0xFFF2F4F7);
 
   static const MaterialColor primarySwatch = MaterialColor(
-    0xFFFF5722,
+    0xFFFF5A1F,
     {
-      50: Color(0xFFFBE9E7),
-      100: Color(0xFFFFCCBC),
-      200: Color(0xFFFFAB91),
-      300: Color(0xFFFF8A65),
-      400: Color(0xFFFF7043),
-      500: Color(0xFFFF5722),
-      600: Color(0xFFF4511E),
-      700: Color(0xFFE64A19),
-      800: Color(0xFFD84315),
-      900: Color(0xFFBF360C),
+      50: Color(0xFFFFF4ED),
+      100: Color(0xFFFFECE3),
+      200: Color(0xFFFFD0BC),
+      300: Color(0xFFFFB08F),
+      400: Color(0xFFFF8A55),
+      500: Color(0xFFFF5A1F),
+      600: Color(0xFFFF3D00),
+      700: Color(0xFFE63600),
+      800: Color(0xFFCC2F00),
+      900: Color(0xFFA32600),
     },
   );
 }

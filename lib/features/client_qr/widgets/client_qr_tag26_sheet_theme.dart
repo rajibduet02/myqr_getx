@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
 
 /// Tag 26 bottom sheet presentation tokens — scoped to Client QR Tag 26 only.
 class ClientQrTag26SheetTheme {
   ClientQrTag26SheetTheme._();
 
-  static const sheetRadius = 26.0;
+  static const sheetRadius = 28.0;
   static const fieldRadius = 14.0;
   static const badgeRadius = 8.0;
   static const fieldHeight = 56.0;
-  static const buttonHeight = 54.0;
+  static const buttonHeight = 56.0;
   static const horizontalPadding = 22.0;
   static const headerToFields = 22.0;
   static const fieldGap = 20.0;
@@ -19,12 +20,12 @@ class ClientQrTag26SheetTheme {
   static const actionGap = 24.0;
 
   static const sheetBackground = AppColors.white;
-  static const fieldFill = Color(0xFFF7F8FA);
-  static const readOnlyFill = Color(0xFFF1F3F6);
-  static const fieldBorder = Color(0xFFE3E6EA);
+  static const fieldFill = AppColors.inputBackground;
+  static const readOnlyFill = Color(0xFFEEF0F4);
+  static const fieldBorder = AppColors.border;
   static const divider = Color(0xFFEEF0F3);
-  static const subtitle = Color(0xFF7A828A);
-  static const placeholder = Color(0xFF9AA3AD);
+  static const subtitle = AppColors.textSecondary;
+  static const placeholder = AppColors.textSecondary;
 
   static BoxDecoration fieldDecoration({bool readOnly = false, bool focused = false}) {
     return BoxDecoration(
@@ -375,20 +376,10 @@ class ClientQrTag26SheetActions extends StatelessWidget {
       ),
       child: Column(
         children: [
-          SizedBox(
-            width: double.infinity,
+          AppGradientButton(
+            label: 'Save',
             height: ClientQrTag26SheetTheme.buttonHeight,
-            child: ElevatedButton(
-              style: AppStyles.primaryButtonStyle.copyWith(
-                shape: WidgetStateProperty.all(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(ClientQrTag26SheetTheme.fieldRadius),
-                  ),
-                ),
-              ),
-              onPressed: onSave,
-              child: const Text('Save', style: AppStyles.buttonText),
-            ),
+            onPressed: onSave,
           ),
           const SizedBox(height: 10),
           TextButton(

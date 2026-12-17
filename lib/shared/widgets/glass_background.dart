@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../core/constants/attoqr_assets.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_gradients.dart';
 
 class GlassBackground extends StatelessWidget {
   const GlassBackground({super.key});
@@ -8,43 +11,31 @@ class GlassBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFFFF8F5),
-            Color(0xFFF7F7F7),
-            Color(0xFFFFEDE6),
-          ],
-        ),
-      ),
+      decoration: const BoxDecoration(gradient: AppGradients.softPeach),
       child: Stack(
         fit: StackFit.expand,
         children: [
-          _blob(
-            top: -90,
-            right: -70,
-            size: 240,
-            color: AppColors.primary.withValues(alpha: 0.18),
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.55,
+              child: SvgPicture.asset(
+                AttoQrAssets.backgroundPeach,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            ),
           ),
           _blob(
-            bottom: 80,
-            left: -50,
-            size: 200,
-            color: AppColors.primaryLight.withValues(alpha: 0.14),
+            top: -80,
+            right: -60,
+            size: 220,
+            color: AppColors.primary.withValues(alpha: 0.10),
           ),
           _blob(
-            top: 280,
-            left: 40,
-            size: 140,
-            color: AppColors.charcoal.withValues(alpha: 0.05),
-          ),
-          _blob(
-            bottom: -40,
-            right: 30,
+            bottom: 40,
+            left: -40,
             size: 180,
-            color: AppColors.primary.withValues(alpha: 0.1),
+            color: AppColors.primaryLight.withValues(alpha: 0.08),
           ),
         ],
       ),
@@ -64,19 +55,21 @@ class GlassBackground extends StatelessWidget {
       bottom: bottom,
       left: left,
       right: right,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: color,
-          boxShadow: [
-            BoxShadow(
-              color: color,
-              blurRadius: 60,
-              spreadRadius: 20,
-            ),
-          ],
+      child: IgnorePointer(
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: color,
+            boxShadow: [
+              BoxShadow(
+                color: color,
+                blurRadius: 50,
+                spreadRadius: 16,
+              ),
+            ],
+          ),
         ),
       ),
     );

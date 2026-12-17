@@ -4,7 +4,9 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_styles.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
 import '../../client_qr/widgets/client_qr_tag26_sheet_theme.dart';
 import '../controller/institution_controller.dart';
 
@@ -106,7 +108,7 @@ class _AddInstitutionBottomSheetState extends State<AddInstitutionBottomSheet> {
       canPop: !_isSaving,
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(ClientQrTag26SheetTheme.sheetRadius),
+          top: Radius.circular(AppSpacing.bottomSheetRadius),
         ),
         child: Material(
           color: ClientQrTag26SheetTheme.sheetBackground,
@@ -180,32 +182,12 @@ class _AddInstitutionBottomSheetState extends State<AddInstitutionBottomSheet> {
                     ),
                     child: Column(
                       children: [
-                        SizedBox(
-                          width: double.infinity,
-                          height: ClientQrTag26SheetTheme.buttonHeight,
-                          child: ElevatedButton(
-                            key: AddInstitutionBottomSheet.saveButtonKey,
-                            style: AppStyles.primaryButtonStyle.copyWith(
-                              shape: WidgetStateProperty.all(
-                                RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(
-                                    ClientQrTag26SheetTheme.fieldRadius,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            onPressed: _isSaving ? null : _onSave,
-                            child: _isSaving
-                                ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : const Text('Save Institution', style: AppStyles.buttonText),
-                          ),
+                        AppGradientButton(
+                          key: AddInstitutionBottomSheet.saveButtonKey,
+                          label: 'Save Institution',
+                          onPressed: _isSaving ? null : _onSave,
+                          loading: _isSaving,
+                          enabled: !_isSaving,
                         ),
                         const SizedBox(height: 10),
                         TextButton(

@@ -10,6 +10,8 @@ import '../../../core/theme/app_styles.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/ad_banner_widget.dart';
 import '../../../shared/widgets/app_dropdown.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
+import '../../../shared/widgets/app_secondary_button.dart';
 import '../../../shared/widgets/glass_container.dart';
 import '../controller/client_qr_controller.dart';
 import '../widgets/client_form_widgets.dart';
@@ -78,57 +80,26 @@ class ClientQrView extends GetView<ClientQrController> {
                 ],
               ),
             ),
-            Center(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Column(
                 children: [
-                  SizedBox(
-                    width: 220,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-                      child: ElevatedButton(
-                        style: AppStyles.secondaryButtonStyle,
-                        onPressed: () => c.generateRecipientSignature(context),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.draw_outlined),
-                            Padding(
-                              padding: const EdgeInsets.all(10),
-                              child: Text(
-                                'Generate Signature',
-                                style: AppStyles.buttonText,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                  AppSecondaryButton(
+                    label: 'Generate Signature',
+                    onPressed: () => c.generateRecipientSignature(context),
+                    icon: const Icon(Icons.draw_outlined),
                   ),
-                  SizedBox(
-                    width: 180,
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: ElevatedButton(
-                        style: AppStyles.primaryButtonStyle,
-                        onPressed: () {
-                          if (!c.attemptGenerateClientQr()) {
-                            return;
-                          }
-                          final qr = c.buildFinalQr();
-                          Get.toNamed(AppRoutes.qrGeneratedImage, arguments: qr);
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.qr_code_sharp),
-                            Padding(
-                              padding: const EdgeInsets.all(10),
-                              child: Text('Generate', style: AppStyles.buttonText),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                  const SizedBox(height: 10),
+                  AppGradientButton(
+                    label: 'Generate',
+                    onPressed: () {
+                      if (!c.attemptGenerateClientQr()) {
+                        return;
+                      }
+                      final qr = c.buildFinalQr();
+                      Get.toNamed(AppRoutes.qrGeneratedImage, arguments: qr);
+                    },
+                    icon: const Icon(Icons.qr_code_sharp, color: AppColors.white),
                   ),
                 ],
               ),

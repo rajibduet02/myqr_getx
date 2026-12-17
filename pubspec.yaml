@@ -28,6 +28,8 @@ dependencies:
   flutter_secure_storage: ^10.3.1
   sqflite: ^2.4.6
   path: ^1.9.1
+  flutter_svg: ^2.6.0
+  google_fonts: ^8.2.1
 
 dev_dependencies:
   flutter_test:
@@ -42,6 +44,10 @@ flutter:
     - assets/images/qrembed.png
     - assets/images/asthalogo.jpeg
     - assets/images/logo.png
+    - assets/attoqr/graphics/
+    - assets/attoqr/icons/orange/
+    - assets/attoqr/icons/navy/
+    - assets/attoqr/icons/white/
   fonts:
     - family: cambria
       fonts:

@@ -44,17 +44,11 @@ class AppDropdown<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final field = Container(
       width: double.infinity,
+      constraints: const BoxConstraints(minHeight: 56),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.94),
+        color: AppColors.inputBackground,
         borderRadius: BorderRadius.circular(GlassTheme.borderRadiusSmall),
-        border: Border.all(color: GlassTheme.borderColorSubtle, width: 1.2),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.charcoal.withValues(alpha: 0.07),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
       child: DropdownButtonHideUnderline(
@@ -70,9 +64,9 @@ class AppDropdown<T> extends StatelessWidget {
                 Icons.arrow_drop_down_rounded,
                 color: AppColors.primary,
               ),
-          dropdownColor: AppColors.white,
+          dropdownColor: AppColors.card,
           borderRadius: BorderRadius.circular(GlassTheme.borderRadiusSmall),
-          elevation: 16,
+          elevation: 8,
           menuMaxHeight: menuMaxHeight,
           style: AppStyles.normalText,
           iconSize: 28,

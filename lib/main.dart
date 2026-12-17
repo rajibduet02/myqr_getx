@@ -6,9 +6,7 @@ import 'core/routes/app_pages.dart';
 import 'core/services/ad_service.dart';
 import 'core/services/consent_service.dart';
 import 'core/services/notification_service.dart';
-import 'core/theme/app_colors.dart';
-import 'core/theme/app_styles.dart';
-import 'core/theme/glass_theme.dart';
+import 'core/theme/app_theme.dart';
 import 'features/home/binding/home_binding.dart';
 
 Future<void> main() async {
@@ -37,112 +35,7 @@ class MyQrGetxApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'AttoQR',
-      theme: ThemeData(
-        primarySwatch: AppColors.primarySwatch,
-        primaryColor: AppColors.primary,
-        scaffoldBackgroundColor: Colors.transparent,
-        canvasColor: Colors.transparent,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primary,
-          primary: AppColors.primary,
-          onPrimary: AppColors.white,
-          secondary: AppColors.charcoal,
-          onSecondary: AppColors.white,
-          surface: AppColors.white.withValues(alpha: 0.5),
-          onSurface: AppColors.charcoal,
-        ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.transparent,
-          foregroundColor: AppColors.white,
-          iconTheme: IconThemeData(color: AppColors.white),
-          actionsIconTheme: IconThemeData(color: AppColors.white),
-          titleTextStyle: AppStyles.appBarText,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-        ),
-        cardTheme: CardThemeData(
-          color: GlassTheme.glassFillStrong,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(GlassTheme.borderRadius),
-            side: BorderSide(color: GlassTheme.borderColor),
-          ),
-        ),
-        dialogTheme: DialogThemeData(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(GlassTheme.borderRadius),
-          ),
-        ),
-        tabBarTheme: const TabBarThemeData(
-          labelColor: AppColors.white,
-          unselectedLabelColor: Colors.white70,
-          indicatorColor: AppColors.white,
-          labelStyle: TextStyle(
-            color: AppColors.white,
-            fontSize: 15,
-            fontFamily: 'cambria',
-            fontWeight: FontWeight.w100,
-          ),
-          unselectedLabelStyle: TextStyle(
-            color: Colors.white70,
-            fontSize: 15,
-            fontFamily: 'cambria',
-            fontWeight: FontWeight.w100,
-          ),
-        ),
-        floatingActionButtonTheme: FloatingActionButtonThemeData(
-          backgroundColor: AppColors.primary.withValues(alpha: GlassTheme.buttonOpacity),
-          foregroundColor: AppColors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-            side: BorderSide(color: GlassTheme.borderColor),
-          ),
-        ),
-        checkboxTheme: CheckboxThemeData(
-          fillColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? AppColors.primary
-                : null,
-          ),
-        ),
-        radioTheme: RadioThemeData(
-          fillColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? AppColors.primary
-                : AppColors.charcoalLight,
-          ),
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: GlassTheme.glassFill,
-          labelStyle: AppStyles.formTextStyle,
-          floatingLabelStyle: const TextStyle(color: AppColors.primary),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(GlassTheme.borderRadiusSmall),
-            borderSide: BorderSide(color: GlassTheme.borderColorSubtle),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(GlassTheme.borderRadiusSmall),
-            borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
-          ),
-        ),
-        progressIndicatorTheme: const ProgressIndicatorThemeData(
-          color: AppColors.primary,
-        ),
-        dropdownMenuTheme: DropdownMenuThemeData(
-          menuStyle: MenuStyle(
-            backgroundColor: WidgetStateProperty.all(AppColors.white),
-            elevation: WidgetStateProperty.all(16),
-            surfaceTintColor: WidgetStateProperty.all(Colors.transparent),
-            shadowColor: WidgetStateProperty.all(
-              AppColors.charcoal.withValues(alpha: 0.2),
-            ),
-          ),
-        ),
-      ),
+      theme: AppTheme.light(),
       initialBinding: BindingsBuilder(InitialBinding().dependencies),
       initialRoute: AppPages.initial,
       getPages: AppPages.routes,

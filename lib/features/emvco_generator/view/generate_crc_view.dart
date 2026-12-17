@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_styles.dart';
 import '../../../core/theme/glass_theme.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
 import '../../../shared/widgets/glass_app_bar.dart';
 import '../../../shared/widgets/glass_container.dart';
 import '../../../shared/widgets/glass_scaffold.dart';
@@ -100,20 +101,10 @@ class GenerateCrcView extends GetView<GenerateCrcController> {
               ),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
-              style: AppStyles.primaryButtonStyle,
+            AppGradientButton(
+              label: 'Generate CRC',
               onPressed: controller.generateCrc,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.qr_code_2_rounded, color: Colors.white),
-                    const SizedBox(width: 10),
-                    Text('Generate CRC', style: AppStyles.buttonText),
-                  ],
-                ),
-              ),
+              icon: const Icon(Icons.qr_code_2_rounded, color: AppColors.white),
             ),
           ],
         ),

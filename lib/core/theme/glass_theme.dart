@@ -1,37 +1,31 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_shadows.dart';
+import 'app_spacing.dart';
+import 'app_typography.dart';
 
+/// Design-system surface tokens kept under the legacy [GlassTheme] name so
+/// existing form/sheet call sites keep working after the Material 3 redesign.
 class GlassTheme {
   GlassTheme._();
 
-  static const double blur = 18;
-  static const double blurLight = 12;
-  static const double borderRadius = 16;
-  static const double borderRadiusSmall = 12;
+  static const double blur = 0;
+  static const double blurLight = 0;
+  static const double borderRadius = AppSpacing.cardRadius;
+  static const double borderRadiusSmall = AppSpacing.inputRadius;
 
-  static const double fillOpacity = 0.22;
-  static const double fillOpacityStrong = 0.32;
-  static const double appBarOpacity = 0.78;
-  static const double buttonOpacity = 0.88;
+  static const double fillOpacity = 1;
+  static const double fillOpacityStrong = 1;
+  static const double appBarOpacity = 1;
+  static const double buttonOpacity = 1;
 
-  static Color get borderColor => AppColors.white.withValues(alpha: 0.38);
-  static Color get borderColorSubtle => AppColors.white.withValues(alpha: 0.22);
-  static Color get glassFill => AppColors.white.withValues(alpha: fillOpacity);
-  static Color get glassFillStrong => AppColors.white.withValues(alpha: fillOpacityStrong);
+  static Color get borderColor => AppColors.border;
+  static Color get borderColorSubtle => AppColors.border;
+  static Color get glassFill => AppColors.card;
+  static Color get glassFillStrong => AppColors.card;
 
-  static List<BoxShadow> get shadow => [
-        BoxShadow(
-          color: AppColors.charcoal.withValues(alpha: 0.08),
-          blurRadius: 24,
-          offset: const Offset(0, 8),
-        ),
-        BoxShadow(
-          color: AppColors.primary.withValues(alpha: 0.06),
-          blurRadius: 16,
-          offset: const Offset(0, 4),
-        ),
-      ];
+  static List<BoxShadow> get shadow => AppShadows.card;
 
   static InputDecoration searchDecoration({
     String? labelText,
@@ -46,7 +40,7 @@ class GlassTheme {
       border: InputBorder.none,
       enabledBorder: InputBorder.none,
       focusedBorder: InputBorder.none,
-      labelStyle: const TextStyle(color: AppColors.charcoalLight),
+      labelStyle: AppTypography.body.copyWith(color: AppColors.textSecondary),
       contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
     );
   }
@@ -57,27 +51,40 @@ class GlassTheme {
     Widget? prefixIcon,
     Widget? suffixIcon,
     bool multiline = false,
+    String? errorText,
   }) {
     final radius = BorderRadius.circular(
-      multiline ? GlassTheme.borderRadius : GlassTheme.borderRadiusSmall,
+      multiline ? AppSpacing.cardRadius : AppSpacing.inputRadius,
     );
     final border = OutlineInputBorder(
       borderRadius: radius,
-      borderSide: BorderSide(color: borderColorSubtle),
+      borderSide: const BorderSide(color: AppColors.border),
     );
     return InputDecoration(
       labelText: labelText,
       hintText: hintText,
+      errorText: errorText,
       prefixIcon: prefixIcon,
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: glassFill,
-      labelStyle: const TextStyle(color: AppColors.charcoalLight),
-      hintStyle: TextStyle(color: AppColors.charcoal.withValues(alpha: 0.45)),
-      border: InputBorder.none,
+      fillColor: AppColors.inputBackground,
+      labelStyle: AppTypography.body.copyWith(color: AppColors.textSecondary),
+      hintStyle: AppTypography.body.copyWith(color: AppColors.textSecondary),
+      errorStyle: AppTypography.caption.copyWith(color: AppColors.error),
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: multiline ? 16 : 16,
+      ),
+      border: border,
       enabledBorder: border,
       focusedBorder: border.copyWith(
         borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+      ),
+      errorBorder: border.copyWith(
+        borderSide: const BorderSide(color: AppColors.error),
+      ),
+      focusedErrorBorder: border.copyWith(
+        borderSide: const BorderSide(color: AppColors.error, width: 1.5),
       ),
     );
   }

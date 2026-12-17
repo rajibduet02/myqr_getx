@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import 'glass_background.dart';
 
 class GlassScaffold extends StatelessWidget {
@@ -10,6 +11,7 @@ class GlassScaffold extends StatelessWidget {
     this.floatingActionButton,
     this.primary = true,
     this.extendBodyBehindAppBar = false,
+    this.bottomNavigationBar,
   });
 
   final PreferredSizeWidget? appBar;
@@ -17,6 +19,7 @@ class GlassScaffold extends StatelessWidget {
   final Widget? floatingActionButton;
   final bool primary;
   final bool extendBodyBehindAppBar;
+  final Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +34,31 @@ class GlassScaffold extends StatelessWidget {
           primary: primary,
           body: body,
           floatingActionButton: floatingActionButton,
+          bottomNavigationBar: bottomNavigationBar,
+          resizeToAvoidBottomInset: true,
         ),
       ],
     );
   }
 }
+
+/// Alias for the redesigned scaffold API.
+typedef AppScaffold = GlassScaffold;
+
+class AppScreenPadding extends StatelessWidget {
+  const AppScreenPadding({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(padding: padding, child: child);
+  }
+}
+
+Color get appScaffoldFallback => AppColors.background;

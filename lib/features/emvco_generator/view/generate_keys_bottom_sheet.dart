@@ -3,10 +3,13 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_styles.dart';
 import '../../../shared/models/recipient_institution_ids.dart';
 import '../../../shared/models/recipient_institution_types.dart';
-import '../../../shared/widgets/glass_container.dart';
+import '../../../shared/widgets/app_card.dart';
+import '../../../shared/widgets/app_gradient_button.dart';
+import '../../../shared/widgets/app_secondary_button.dart';
 import '../../client_qr/widgets/client_qr_tag26_sheet_theme.dart';
 import '../services/emvco_private_key_storage_service.dart';
 
@@ -45,7 +48,7 @@ class _GenerateKeysBottomSheetState extends State<_GenerateKeysBottomSheet> {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(ClientQrTag26SheetTheme.sheetRadius),
+        top: Radius.circular(AppSpacing.bottomSheetRadius),
       ),
       child: Material(
         color: ClientQrTag26SheetTheme.sheetBackground,
@@ -96,58 +99,18 @@ class _GenerateKeysBottomSheetState extends State<_GenerateKeysBottomSheet> {
                   ),
                   child: Column(
                     children: [
-                      SizedBox(
-                        width: double.infinity,
-                        height: ClientQrTag26SheetTheme.buttonHeight,
-                        child: ElevatedButton(
-                          style: AppStyles.primaryButtonStyle.copyWith(
-                            shape: WidgetStateProperty.all(
-                              RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  ClientQrTag26SheetTheme.fieldRadius,
-                                ),
-                              ),
-                            ),
-                          ),
-                          onPressed: _isBusy ? null : _onPrivateKey,
-                          child: _isGeneratingPrivateKey
-                              ? const SizedBox(
-                                  width: 22,
-                                  height: 22,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text('Private Key', style: AppStyles.buttonText),
-                        ),
+                      AppGradientButton(
+                        label: 'Private Key',
+                        onPressed: _isBusy ? null : _onPrivateKey,
+                        loading: _isGeneratingPrivateKey,
+                        enabled: !_isBusy,
                       ),
                       const SizedBox(height: 10),
-                      SizedBox(
-                        width: double.infinity,
-                        height: ClientQrTag26SheetTheme.buttonHeight,
-                        child: ElevatedButton(
-                          style: AppStyles.secondaryButtonStyle.copyWith(
-                            shape: WidgetStateProperty.all(
-                              RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  ClientQrTag26SheetTheme.fieldRadius,
-                                ),
-                              ),
-                            ),
-                          ),
-                          onPressed: _isBusy ? null : _onPublicKey,
-                          child: _isGeneratingPublicKey
-                              ? const SizedBox(
-                                  width: 22,
-                                  height: 22,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text('Public Key', style: AppStyles.buttonText),
-                        ),
+                      AppSecondaryButton(
+                        label: 'Public Key',
+                        onPressed: _isBusy ? null : _onPublicKey,
+                        loading: _isGeneratingPublicKey,
+                        enabled: !_isBusy,
                       ),
                       const SizedBox(height: 10),
                       TextButton(
@@ -254,8 +217,7 @@ class _GenerateKeysBottomSheetState extends State<_GenerateKeysBottomSheet> {
         elevation: 0,
         contentPadding: EdgeInsets.zero,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-        content: GlassContainer(
-          strong: true,
+        content: AppCard(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -291,21 +253,17 @@ class _GenerateKeysBottomSheetState extends State<_GenerateKeysBottomSheet> {
                         'Cancel',
                         style: AppStyles.formTextStyle.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: AppColors.charcoalLight,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: ElevatedButton(
-                      style: AppStyles.primaryButtonStyle,
+                    child: AppGradientButton(
+                      label: 'Generate Private Key',
+                      expanded: true,
                       onPressed: () => Navigator.of(dialogContext).pop(true),
-                      child: const Text(
-                        'Generate Private Key',
-                        style: AppStyles.buttonText,
-                        textAlign: TextAlign.center,
-                      ),
                     ),
                   ),
                 ],
@@ -516,7 +474,7 @@ class _InstitutionTypePickerSheetState extends State<_InstitutionTypePickerSheet
 
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(ClientQrTag26SheetTheme.sheetRadius),
+        top: Radius.circular(AppSpacing.bottomSheetRadius),
       ),
       child: Material(
         color: ClientQrTag26SheetTheme.sheetBackground,
@@ -627,7 +585,7 @@ class _InstitutionIdPickerSheetState extends State<_InstitutionIdPickerSheet> {
 
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(ClientQrTag26SheetTheme.sheetRadius),
+        top: Radius.circular(AppSpacing.bottomSheetRadius),
       ),
       child: Material(
         color: ClientQrTag26SheetTheme.sheetBackground,
